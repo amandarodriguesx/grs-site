@@ -20,7 +20,7 @@ jobs:
     outputs:
       app: ${{ steps.app.outputs.existe }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: app
         run: |
           if [ -f composer.json ] && [ -f package.json ]; then echo "existe=true" >> "$GITHUB_OUTPUT"; else echo "existe=false" >> "$GITHUB_OUTPUT"; fi
@@ -31,7 +31,7 @@ jobs:
     needs: detectar
     if: needs.detectar.outputs.app == 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -59,7 +59,7 @@ jobs:
     needs: detectar
     if: needs.detectar.outputs.app == 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -84,7 +84,7 @@ jobs:
     # Ligue na fase 1: Settings → Secrets and variables → Actions → Variables → LIGHTHOUSE_ENABLED=true
     if: vars.LIGHTHOUSE_ENABLED == 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
