@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GRS · Pedido de orçamento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="background: #0e0f11; color: #f2f0eb; font-family: Barlow, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100%; box-sizing: border-box">
+
+<header style="border-bottom: 1px solid #2a2d31">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center"><img src="/_blob/1ab4b3fa67f2b39efa8551e5ae3055df" alt="GRS, voltar ao site" style="height: 30px; width: auto; display: block"></a>
+<a href="Main.dc.html" style="color: #9a9a96; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none"><span aria-hidden="true">←</span> Voltar ao site</a>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 80px); align-items: start; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #9a9a96"><span style="width: 24px; height: 1px; background: #ef8f22"></span>Orçamento online</span>
+<h1 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(44px, 6vw, 80px); line-height: 0.92; text-transform: uppercase">Conte sobre a sua obra</h1>
+<p style="margin: 0; max-width: 44ch; color: #9a9a96">Três passos rápidos. Com essas informações, montamos uma proposta sob medida.</p>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 16px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bfc1bf" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Resposta em até [prazo], pelo WhatsApp ou e-mail.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bfc1bf" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Atendemos todo o Paraná e São Paulo.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bfc1bf" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg><span>Prefere conversar? <a href="#" style="color: #ef8f22">Fale no WhatsApp</a>.</span></li>
+</ul>
+</sc-if>
+</div>
+
+<div style="background: #17191c; border-top: 3px solid #ef8f22; box-shadow: 0 -4px 14px rgba(239, 143, 34, 0.35); border-radius: 0 0 6px 6px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{ inSteps }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 6px" aria-hidden="true">
+<span style="flex: 1; height: 3px; background: {{ bar1 }}"></span>
+<span style="flex: 1; height: 3px; background: {{ bar2 }}"></span>
+<span style="flex: 1; height: 3px; background: {{ bar3 }}"></span>
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #9a9a96">Passo {{ step }} de 3 · {{ stepName }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="padding: 0; margin-bottom: 16px; font-size: 24px; font-weight: 600; line-height: 1.3">Qual serviço você precisa?</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<sc-for list="{{ services }}" as="sv" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ sv.pressed }}" onClick="{{ sv.pick }}" style="text-align: left; min-height: 112px; padding: 18px; background: {{ sv.bg }}; border: {{ sv.border }}; border-radius: 6px; color: #f2f0eb; font-family: Barlow, sans-serif; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #ef8f22">{{ sv.num }}</span>
+<span style="font-size: 18px; font-weight: 600; line-height: 1.25">{{ sv.title }}</span>
+<span style="font-size: 14px; line-height: 1.4; color: #9a9a96">{{ sv.desc }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ err1 }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 15px; color: #f07a7a">Escolha um serviço para continuar.</p>
+</sc-if>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3">Detalhes da obra</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">Cidade e estado
+<input type="text" value="{{ city }}" onChange="{{ setCity }}" placeholder="Curitiba, PR" style="min-height: 48px; padding: 0 16px; background: #202327; border: 1px solid #6b6f75; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">Prazo desejado
+<select value="{{ deadline }}" onChange="{{ setDeadline }}" style="min-height: 48px; padding: 0 12px; background: #202327; border: 1px solid #6b6f75; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif">
+<option value="">Selecione</option>
+<option value="urgente">O quanto antes</option>
+<option value="1-3">Em 1 a 3 meses</option>
+<option value="3+">Mais de 3 meses</option>
+<option value="sem">Ainda sem data</option>
+</select></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">Medidas aproximadas <span style="font-weight: 400; color: #9a9a96">(se souber)</span>
+<input type="text" value="{{ size }}" onChange="{{ setSize }}" placeholder="Quadra de 20 x 40 m" style="min-height: 48px; padding: 0 16px; background: #202327; border: 1px solid #6b6f75; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">Conte o que você precisa
+<textarea rows="4" value="{{ about }}" onChange="{{ setAbout }}" placeholder="Quadra de futebol sintético com cobertura metálica para o condomínio." style="padding: 12px 16px; background: #202327; border: 1px solid #6b6f75; border-radius: 2px; color: #f2f0eb; font: 400 16px/1.5 Barlow, sans-serif; resize: vertical"></textarea></label>
+<label style="display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px dashed #6b6f75; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bfc1bf" stroke-width="1.5" aria-hidden="true" style="flex: none"><path d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5"/></svg>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">Enviar fotos do local</span><span style="font-size: 14px; color: #9a9a96">Opcional. Até 5 imagens, JPG ou PNG.</span></span>
+<input type="file" accept="image/*" multiple style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3">Como falamos com você?</h2>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">Nome
+<input type="text" value="{{ name }}" onChange="{{ setName }}" autocomplete="name" style="min-height: 48px; padding: 0 16px; background: #202327; border: {{ nameBorder }}; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif"></label>
+<sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; color: #f07a7a">Informe seu nome.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">WhatsApp
+<input type="tel" value="{{ phone }}" onChange="{{ setPhone }}" autocomplete="tel" placeholder="(41) 90000-0000" style="min-height: 48px; padding: 0 16px; background: #202327; border: {{ phoneBorder }}; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">E-mail <span style="font-weight: 400; color: #9a9a96">(opcional)</span>
+<input type="email" value="{{ email }}" onChange="{{ setEmail }}" autocomplete="email" placeholder="voce@email.com" style="min-height: 48px; padding: 0 16px; background: #202327; border: 1px solid #6b6f75; border-radius: 2px; color: #f2f0eb; font: 400 16px Barlow, sans-serif"></label>
+</div>
+<sc-if value="{{ errPhone }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; color: #f07a7a">Informe um WhatsApp com DDD.</p></sc-if>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #9a9a96; cursor: pointer">
+<input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #ef8f22; flex: none">
+<span>Autorizo a GRS a usar estes dados para responder ao meu pedido, conforme a <a href="#" style="color: #f2f0eb">política de privacidade</a>.</span></label>
+<sc-if value="{{ errConsent }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; color: #f07a7a">Precisamos da sua autorização para responder.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<div style="width: 56px; height: 56px; border: 2px solid #ef8f22; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: 44px; line-height: 0.95; text-transform: uppercase">Pedido recebido</h2>
+<p style="margin: 0; color: #9a9a96">Obrigado, {{ firstName }}. Vamos analisar o pedido de <span style="color: #f2f0eb">{{ serviceName }}</span> e responder em até [prazo] pelo WhatsApp.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: #ef8f22; border-radius: 6px; color: #0e0f11; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 24px rgba(239, 143, 34, 0.45)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>Continuar no WhatsApp</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Voltar ao site</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ inSteps }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid #2a2d31">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ back }}" style="min-height: 52px; padding: 0 24px; background: transparent; border: 1.5px solid #6b6f75; border-radius: 6px; color: #f2f0eb; font: 600 15px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer"><span aria-hidden="true">←</span> Voltar</button>
+</sc-if>
+<span></span>
+<button type="button" onClick="{{ next }}" style="min-height: 52px; padding: 0 28px; background: #ef8f22; border: 0; border-radius: 6px; box-shadow: 0 0 24px rgba(239, 143, 34, 0.45); color: #0e0f11; font: 600 15px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">{{ nextLabel }} <span aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false,"section":"Layout"},"$preview":{"width":1440,"height":930}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { step: 1, service: null, city: '', deadline: '', size: '', about: '', name: '', phone: '', email: '', consent: false, tried: false };
+}
+renderVals() {
+const s = this.state;
+const compact = this.props.compact ?? false;
+const list = [
+{ id: 'quadras', num: '01', title: 'Quadra de futebol sintético', desc: 'Do piso à cobertura, com alambrado' },
+{ id: 'skate', num: '02', title: 'Pista de skate', desc: 'Estrutura com chapa Skatelite ou resinada' },
+{ id: 'parkour', num: '03', title: 'Academia de parkour', desc: 'Estruturas para treino e movimento' },
+{ id: 'estrutura', num: '04', title: 'Estrutura metálica', desc: 'Galpão, cobertura, mezanino, escada' },
+{ id: 'laser', num: '05', title: 'Corte a laser e dobra', desc: 'Peças em chapa sob medida' }
+];
+const services = list.map((x) => {
+const on = s.service === x.id;
+return { ...x, pressed: on ? 'true' : 'false', bg: on ? 'rgba(239, 143, 34, 0.12)' : '#0e0f11', border: on ? '2px solid #ef8f22' : '1px solid #2a2d31', pick: () => this.setState({ service: x.id, tried: false }) };
+});
+const chosen = list.find((x) => x.id === s.service);
+const bad = '1px solid #f07a7a', ok = '1px solid #6b6f75';
+const nameMissing = !s.name.trim();
+const phoneBad = s.phone.replace(/\D/g, '').length < 10;
+const names = ['Serviço', 'Detalhes', 'Contato'];
+const field = (k) => (e) => this.setState({ [k]: e.target.value });
+const next = () => {
+if (s.step === 1 && !s.service) { this.setState({ tried: true }); return; }
+if (s.step === 3 && (nameMissing || phoneBad || !s.consent)) { this.setState({ tried: true }); return; }
+this.setState({ step: s.step + 1, tried: false });
+};
+return {
+wide: !compact,
+step: s.step,
+stepName: names[s.step - 1] || '',
+inSteps: s.step < 4,
+s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4,
+bar1: '#ef8f22',
+bar2: s.step >= 2 ? '#ef8f22' : '#2a2d31',
+bar3: s.step >= 3 ? '#ef8f22' : '#2a2d31',
+services: services,
+err1: s.tried && s.step === 1 && !s.service,
+city: s.city, deadline: s.deadline, size: s.size, about: s.about, name: s.name, phone: s.phone, email: s.email, consent: s.consent,
+setCity: field('city'), setDeadline: field('deadline'), setSize: field('size'), setAbout: field('about'),
+setName: (e) => this.setState({ name: e.target.value }),
+setPhone: (e) => this.setState({ phone: e.target.value }),
+setEmail: field('email'),
+toggleConsent: () => this.setState({ consent: !s.consent }),
+errName: s.tried && s.step === 3 && nameMissing,
+errPhone: s.tried && s.step === 3 && phoneBad,
+errConsent: s.tried && s.step === 3 && !s.consent,
+nameBorder: s.tried && nameMissing ? bad : ok,
+phoneBorder: s.tried && phoneBad ? bad : ok,
+canBack: s.step > 1,
+back: () => this.setState({ step: s.step - 1, tried: false }),
+next: next,
+nextLabel: s.step === 3 ? 'Enviar pedido' : 'Continuar',
+firstName: (s.name.trim().split(' ')[0]) || 'cliente',
+serviceName: chosen ? chosen.title.toLowerCase() : 'serviço'
+};
+}
+}
+</script>
+</body>
+</html>

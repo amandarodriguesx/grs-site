@@ -1,0 +1,70 @@
+# Regras de dependência entre camadas do backend. Rode: sail composer deptrac
+# As setas apontam para dentro: o domínio não conhece ninguém. Detalhes em docs/03-arquitetura.md.
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Domain
+      collectors:
+        - type: directory
+          value: app/Domain/.*
+    - name: Application
+      collectors:
+        - type: directory
+          value: app/Application/.*
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: app/Infrastructure/.*
+    - name: Http
+      collectors:
+        - type: directory
+          value: app/Http/.*
+    - name: Filament
+      collectors:
+        - type: directory
+          value: app/Filament/.*
+    - name: Models
+      collectors:
+        - type: directory
+          value: app/Models/.*
+    - name: Providers
+      collectors:
+        - type: directory
+          value: app/Providers/.*
+    - name: Framework
+      collectors:
+        - type: classNameRegex
+          value: '#^(Illuminate|Laravel|Inertia|Filament|Livewire|Carbon)\\.*#'
+
+  ruleset:
+    Domain: ~
+    Application:
+      - Domain
+    Infrastructure:
+      - Domain
+      - Application
+      - Models
+      - Framework
+    Http:
+      - Application
+      - Domain
+      - Framework
+    # O Filament trabalha direto sobre os models Eloquent (é assim que ele funciona).
+    # Ações que mudam regra de negócio (ex.: mudar status de um pedido) chamam um caso de uso.
+    Filament:
+      - Application
+      - Domain
+      - Infrastructure
+      - Models
+      - Framework
+    Models:
+      - Framework
+    Providers:
+      - Domain
+      - Application
+      - Infrastructure
+      - Http
+      - Filament
+      - Models
+      - Framework

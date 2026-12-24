@@ -1,0 +1,16 @@
+# PHPStan com Larastan no nível máximo. Rode: sail composer stan
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - app
+        - routes
+        - database
+        - tests
+    tmpDir: storage/framework/cache/phpstan
+    checkMissingCallableSignature: true
+    treatPhpDocTypesAsCertain: false
+    # Não adicione ignoreErrors para esconder erro: corrija o código.
+    # Se for mesmo falso positivo do Larastan, ignore só aquela linha com @phpstan-ignore e um comentário do porquê.

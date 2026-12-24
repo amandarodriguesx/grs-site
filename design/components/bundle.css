@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap");
+
+/* ---------- Button ---------- */
+.grs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+.grs-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grs-btn__arrow { transition: transform 160ms ease; }
+.grs-btn:hover .grs-btn__arrow { transform: translateX(4px); }
+
+.grs-btn--primary { background: var(--accent); color: var(--on-accent); }
+.grs-btn--primary:hover { background: var(--accent-strong); box-shadow: var(--glow-accent); }
+
+.grs-btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.grs-btn--secondary:hover { border-color: var(--ink); }
+
+.grs-btn--outline { background: transparent; color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.grs-btn--outline:hover { box-shadow: inset 0 0 0 1px var(--accent), var(--glow-accent); }
+.grs-btn--outline .grs-btn__arrow { color: var(--accent); }
+
+.grs-btn--ghost { background: transparent; color: var(--ink); padding-left: 0; padding-right: 0; }
+.grs-btn--ghost:hover { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .grs-btn, .grs-btn__arrow { transition: none; }
+  .grs-btn:hover .grs-btn__arrow { transform: none; }
+}
+
+/* ---------- Eyebrow ---------- */
+.grs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.grs-eyebrow__mark { color: var(--accent); }
+.grs-eyebrow--rule::before {
+  content: "";
+  width: var(--space-4);
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- ProjectCard ---------- */
+.grs-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+.grs-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-raised);
+  border-radius: var(--radius-none);
+}
+.grs-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+.grs-card__media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: var(--glow-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms ease;
+}
+.grs-card:hover .grs-card__media img { transform: scale(1.04); }
+.grs-card:hover .grs-card__media::after,
+.grs-card:focus-visible .grs-card__media::after { transform: scaleX(1); }
+.grs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.grs-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grs-card__media img, .grs-card__media::after { transition: none; }
+  .grs-card:hover .grs-card__media img { transform: none; }
+}

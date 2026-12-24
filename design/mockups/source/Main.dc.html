@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GRS · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,700;0,800;1,700;1,800&amp;family=Barlow:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; background: #0e0f11; color: #f2f0eb; font-family: Barlow, system-ui, sans-serif; font-size: 17px; line-height: 1.6; box-sizing: border-box; overflow: hidden">
+
+<section style="position: relative; min-height: {{ heroH }}; display: flex; flex-direction: column">
+<img src="/_blob/2ef8ac262b61c2c848bdb59a66809a53" alt="Quadra de futebol society coberta por estrutura metálica, iluminada à noite" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ heroPos }}; background: #17191c">
+<div style="position: absolute; inset: 0; background: {{ heroScrim }}; pointer-events: none"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, rgba(14, 15, 17, 0.85), rgba(14, 15, 17, 0)); pointer-events: none"></div>
+
+<header style="position: relative">
+<div style="max-width: 1320px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#" style="display: flex; align-items: center"><img src="/_blob/1ab4b3fa67f2b39efa8551e5ae3055df" alt="GRS" style="height: 32px; width: auto; display: block"></a>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">
+<a href="#" aria-current="page" style="color: #ef8f22; text-decoration: none; padding: 8px 0; border-bottom: 2px solid #ef8f22">Início</a>
+<a href="#sobre" style="color: #f2f0eb; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent">A empresa</a>
+<a href="#servicos" style="display: flex; align-items: center; gap: 4px; color: #f2f0eb; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent">Serviços<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<a href="#projetos" style="display: flex; align-items: center; gap: 4px; color: #f2f0eb; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent">Projetos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<a href="#projetos" style="color: #f2f0eb; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent">Galeria</a>
+<a href="#contato" style="color: #f2f0eb; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent">Contato</a>
+</nav>
+<a href="Orcamento.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 18px; border: 1.5px solid #ef8f22; border-radius: 6px; box-shadow: 0 0 14px rgba(239, 143, 34, 0.35); color: #f2f0eb; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.6" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"></rect><path d="M8 6.5h8v3H8zM8.5 13h1M11.5 13h1M14.5 13h1M8.5 16.5h1M11.5 16.5h1M14.5 16.5h1"></path></svg>Solicitar<br>orçamento</a>
+</sc-if>
+<sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Abrir menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</sc-if>
+</div>
+</header>
+
+<div style="position: relative; flex: 1; display: flex; align-items: center">
+<div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 48px) 96px; box-sizing: border-box">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.01em; text-transform: uppercase">Soluções completas<br><span style="color: #ef8f22">para grandes projetos</span></h1>
+<p style="margin: 0; max-width: 40ch; font-size: 17px; line-height: 1.5; color: #d4d3cf">Estruturas metálicas <span style="color: #ef8f22">·</span> Esportes <span style="color: #ef8f22">·</span> Lazer<br>Qualidade em cada detalhe, no Paraná e em São Paulo.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a href="Orcamento.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; background: #ef8f22; border-radius: 6px; color: #0e0f11; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 24px rgba(239, 143, 34, 0.45)">Solicitar orçamento <span aria-hidden="true">→</span></a>
+<a href="#servicos" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Conheça nossos serviços <span aria-hidden="true" style="color: #ef8f22">→</span></a>
+</div>
+</div>
+</div>
+</div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<a href="#" aria-label="Falar no WhatsApp" title="Falar no WhatsApp" style="position: absolute; right: clamp(16px, 2.5vw, 40px); bottom: 36px; width: 56px; height: 56px; border-radius: 999px; background: #ef8f22; color: #0e0f11; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(239, 143, 34, 0.18)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-2L9 9.5z"></path></svg>
+</a>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #ef8f22; box-shadow: 0 0 14px rgba(239, 143, 34, 0.9)"></div>
+</section>
+
+<section id="servicos" style="background: #0e0f11; padding: clamp(64px, 8vw, 104px) 0">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Nossos serviços<span style="width: 40px; height: 2px; background: #ef8f22; box-shadow: 0 0 8px rgba(239, 143, 34, 0.9)"></span></span>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 2.9vw, 40px); line-height: 1.05; text-transform: uppercase">Soluções em aço,<br><span style="color: #ef8f22">do projeto à entrega</span></h2>
+</div>
+<p style="margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.6; color: #bfc1bf">Cinco frentes de trabalho com equipe própria: projetamos, fabricamos e montamos cada estrutura sob medida.</p>
+</div>
+<div style="display: grid; grid-template-columns: {{ svcCols }}; grid-auto-rows: {{ svcRow }}; gap: 20px">
+<a href="#" style="position: relative; display: block; min-height: 0; overflow: hidden; border-radius: 6px; border: 1px solid #2a2d31; background: #17191c; color: #f2f0eb; text-decoration: none; grid-column: {{ featCol }}; grid-row: {{ featRow }};">
+<img src="/_blob/f71577b1e44081af9b2fc3024e5581fe" alt="Quadra de futebol society coberta, com grama sintética e refletores acesos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%); pointer-events: none"></div>
+<span style="position: absolute; top: 18px; left: 18px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(14, 15, 17, 0.72); border: 1px solid rgba(239, 143, 34, 0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 7.5V3.2M15.3 9.9l4.2-1.4M14 13.8l2.6 3.6M10 13.8l-2.6 3.6M8.7 9.9L4.5 8.5"/></svg></span>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: {{ featTitle }}; line-height: 1.1; text-transform: uppercase">Quadras de<br><span style="color: #ef8f22">futebol sintético</span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #bfc1bf">Projetos completos, do piso à cobertura, com alambrado e iluminação.</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ef8f22">Saiba mais <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; min-height: 0; overflow: hidden; border-radius: 6px; border: 1px solid #2a2d31; background: #17191c; color: #f2f0eb; text-decoration: none;">
+<img src="/_blob/f45bbb8f1f562cf73b16d02b2f7a6363" alt="Pista de skate com rampa half-pipe de estrutura metálica, iluminada à noite" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%); pointer-events: none"></div>
+<span style="position: absolute; top: 18px; left: 18px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(14, 15, 17, 0.72); border: 1px solid rgba(239, 143, 34, 0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.5" aria-hidden="true"><path d="M2.5 10.5c.8 1.8 2.2 2.8 4 2.8h11c1.8 0 3.2-1 4-2.8"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M7.5 13.3v1.9M16.5 13.3v1.9"/></svg></span>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase">Pistas de<br><span style="color: #ef8f22">skate</span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #bfc1bf">Estrutura metálica com chapa Skatelite ou resinada.</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ef8f22">Saiba mais <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; min-height: 0; overflow: hidden; border-radius: 6px; border: 1px solid #2a2d31; background: #17191c; color: #f2f0eb; text-decoration: none;">
+<img src="/_blob/1218c919c45ea59fe341c8fc5f0daa64" alt="Estrutura de aço para parkour com atleta em silhueta no alto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%); pointer-events: none"></div>
+<span style="position: absolute; top: 18px; left: 18px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(14, 15, 17, 0.72); border: 1px solid rgba(239, 143, 34, 0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4" r="1.7"/><path d="M13.5 7.5l-3 4.5 3 3-1.5 6M10.5 12L6 11M13.5 7.5l4 3.5 3-1M13.5 15l4.5 1.5"/></svg></span>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase">Academias de<br><span style="color: #ef8f22">parkour</span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #bfc1bf">Superação e movimento num só lugar.</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ef8f22">Saiba mais <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; min-height: 0; overflow: hidden; border-radius: 6px; border: 1px solid #2a2d31; background: #17191c; color: #f2f0eb; text-decoration: none;">
+<img src="/_blob/3ef154a0e28c01e776b3b398b6dda8b8" alt="Galpão em estrutura metálica aparente com linha de luz laranja no beiral" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%); pointer-events: none"></div>
+<span style="position: absolute; top: 18px; left: 18px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(14, 15, 17, 0.72); border: 1px solid rgba(239, 143, 34, 0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10L12 4l9.5 6M5 8.4V20M19 8.4V20M5 13.5h14M5 13.5l3.5-3M19 13.5l-3.5-3M12 4v9.5M3 20h18"/></svg></span>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase">Estruturas<br><span style="color: #ef8f22">metálicas</span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #bfc1bf">Qualidade e resistência para o seu projeto.</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ef8f22">Saiba mais <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; min-height: 0; overflow: hidden; border-radius: 6px; border: 1px solid #2a2d31; background: #17191c; color: #f2f0eb; text-decoration: none;">
+<img src="/_blob/d0026f9b2166c3245e6cdf5b4b94209d" alt="Máquina de corte a laser cortando chapa de aço, com faíscas laranja" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%); pointer-events: none"></div>
+<span style="position: absolute; top: 18px; left: 18px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(14, 15, 17, 0.72); border: 1px solid rgba(239, 143, 34, 0.7)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h6v5l-3 3-3-3zM12 10.5v5M3 20.5h18M8.5 18.5l-2 1.5M15.5 18.5l2 1.5M12 18v2.5"/></svg></span>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase">Corte a laser e<br><span style="color: #ef8f22">dobra de chapa</span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #bfc1bf">Precisão e acabamento em peças sob medida.</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ef8f22">Saiba mais <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section id="sobre" style="position: relative; background: #121316">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: center; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Sobre a GRS<span style="width: 40px; height: 2px; background: #ef8f22; box-shadow: 0 0 8px rgba(239, 143, 34, 0.9)"></span></span>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; text-transform: uppercase">Tradição, inovação<br>e compromisso</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #bfc1bf">A GRS Indústria Metalúrgica fabrica e monta estruturas metálicas e desenvolve equipamentos esportivos e de lazer, unindo engenharia e bem-estar.</p>
+<a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Saiba mais <span aria-hidden="true" style="color: #ef8f22">→</span></a>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0 0 0 {{ pillarPad }}; border-left: {{ pillarLine }}; display: flex; flex-direction: column; gap: 28px">
+<li style="display: flex; align-items: center; gap: 18px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="9" r="6"></circle><path d="M9.5 9l1.8 1.8L14.8 7.4M8.5 14l-2 7 5.5-2.5 5.5 2.5-2-7"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 18px; text-transform: uppercase">Qualidade</span><span style="font-size: 15px; color: #bfc1bf">em cada detalhe</span></span></li>
+<li style="display: flex; align-items: center; gap: 18px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 18px; text-transform: uppercase">Tecnologia</span><span style="font-size: 15px; color: #bfc1bf">corte a laser e dobra de precisão</span></span></li>
+<li style="display: flex; align-items: center; gap: 18px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 11l4-4 4 2 2-1 4 0 6 4M2 11l5 5c1 1 2 1 3 0M22 12l-5 5c-1 1-2.3 1-3.2.2M12.5 9.5l-3 3c-.6.6-.6 1.6 0 2.2.6.6 1.6.6 2.2 0l1.8-1.7 3 3"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 18px; text-transform: uppercase">Parceria</span><span style="font-size: 15px; color: #bfc1bf">de longo prazo</span></span></li>
+</ul>
+<div style="position: relative; min-height: 380px; clip-path: {{ clip }}; background: #1b1d21">
+<img src="/_blob/497bf46f9bfac947e84cf7cf541e3d81" alt="Skatista em silhueta saltando sobre rampa de estrutura metálica à noite" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 40%">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 15, 17, 0.85) 20%, rgba(14, 15, 17, 0.1) 80%); pointer-events: none"></div>
+<div style="position: absolute; left: {{ phraseLeft }}; top: 50%; transform: translateY(-50%) rotate(-4deg); display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1; text-transform: uppercase">Transformando</span>
+<span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1; text-transform: uppercase">espaços em</span>
+<span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.05; text-transform: uppercase; color: #ef8f22">experiências</span>
+<span style="height: 4px; width: 88%; background: #ef8f22; box-shadow: 0 0 12px rgba(239, 143, 34, 0.9); border-radius: 999px; transform: skewX(-30deg); margin-top: 6px"></span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projetos" style="padding: clamp(64px, 8vw, 96px) 0; background: #0e0f11; border-top: 1px solid #2a2d31">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 2.9vw, 40px); line-height: 1.05; text-transform: uppercase">Obras<br><span style="color: #ef8f22">entregues</span></h2>
+<div role="group" aria-label="Filtrar por serviço" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button style="min-height: 42px; padding: 0 16px; background: #ef8f22; color: #0e0f11; border: 1.5px solid #ef8f22; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Todas</button>
+<button style="min-height: 42px; padding: 0 16px; background: transparent; color: #f2f0eb; border: 1.5px solid #6b6f75; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Quadras</button>
+<button style="min-height: 42px; padding: 0 16px; background: transparent; color: #f2f0eb; border: 1.5px solid #6b6f75; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Skate</button>
+<button style="min-height: 42px; padding: 0 16px; background: transparent; color: #f2f0eb; border: 1.5px solid #6b6f75; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Parkour</button>
+<button style="min-height: 42px; padding: 0 16px; background: transparent; color: #f2f0eb; border: 1.5px solid #6b6f75; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Estruturas</button>
+<button style="min-height: 42px; padding: 0 16px; background: transparent; color: #f2f0eb; border: 1.5px solid #6b6f75; border-radius: 6px; font: 600 13px Barlow, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Laser</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px">
+<a href="#" style="display: flex; flex-direction: column; gap: 14px; color: #f2f0eb; text-decoration: none">
+<div style="position: relative; border-radius: 6px; overflow: hidden">
+<img src="/_blob/7ba1b72e21ac82c164500c319dbbf679" alt="Vista aérea de quadra de futebol society coberta em condomínio, iluminada à noite" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #1b1d21">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #ef8f22; box-shadow: 0 0 10px rgba(239, 143, 34, 0.9)"></div>
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #9a9a96"><span style="color: #ef8f22">//</span> Quadra · [Cidade] · [Ano]</span>
+<span style="font-size: 22px; line-height: 1.3; font-weight: 600">[Nome da obra]</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 14px; color: #f2f0eb; text-decoration: none">
+<img src="/_blob/a709110ad1cafefc8dc9e388a48f341c" alt="Pista de skate pública com rampas de estrutura metálica e luz laranja nas bordas" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 6px; background: #1b1d21">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #9a9a96"><span style="color: #ef8f22">//</span> Skate · [Cidade] · [Ano]</span>
+<span style="font-size: 22px; line-height: 1.3; font-weight: 600">[Nome da obra]</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 14px; color: #f2f0eb; text-decoration: none">
+<img src="/_blob/337d5c3487ff5ad560a31dd15001b6d8" alt="Interior de galpão em estrutura metálica com mezanino e escada" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 6px; background: #1b1d21">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #9a9a96"><span style="color: #ef8f22">//</span> Estrutura · [Cidade] · [Ano]</span>
+<span style="font-size: 22px; line-height: 1.3; font-weight: 600">[Nome da obra]</span>
+</a>
+</div>
+<a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Ver galeria completa <span aria-hidden="true" style="color: #ef8f22">→</span></a>
+</div>
+</section>
+
+<section style="padding: 0 0 clamp(64px, 8vw, 96px); background: #0e0f11">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px; box-sizing: border-box">
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 2.9vw, 40px); line-height: 1.05; text-transform: uppercase">Como<br><span style="color: #ef8f22">trabalhamos</span></h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px">
+<li style="border-top: 3px solid #ef8f22; box-shadow: 0 -6px 10px -8px rgba(239, 143, 34, 0.9); padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: 44px; line-height: 1; color: #ef8f22">01</span><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase">Contato</span><span style="font-size: 15px; line-height: 1.5; color: #bfc1bf">Você conta o que precisa pelo formulário ou pelo WhatsApp, com fotos e medidas se tiver.</span></li>
+<li style="border-top: 3px solid #2a2d31; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: 44px; line-height: 1; color: #ef8f22">02</span><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase">Projeto e orçamento</span><span style="font-size: 15px; line-height: 1.5; color: #bfc1bf">Visitamos a obra quando é preciso e enviamos o projeto com o orçamento detalhado.</span></li>
+<li style="border-top: 3px solid #2a2d31; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: 44px; line-height: 1; color: #ef8f22">03</span><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase">Fabricação</span><span style="font-size: 15px; line-height: 1.5; color: #bfc1bf">As peças são cortadas, dobradas e soldadas sob medida para a sua obra.</span></li>
+<li style="border-top: 3px solid #2a2d31; padding-top: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: 44px; line-height: 1; color: #ef8f22">04</span><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase">Montagem e entrega</span><span style="font-size: 15px; line-height: 1.5; color: #bfc1bf">Nossa equipe monta no local e entrega a obra pronta para uso.</span></li>
+</ol>
+</div>
+</section>
+
+<section aria-label="Pedir orçamento" style="position: relative; background: #17191c; border-top: 3px solid #ef8f22; box-shadow: 0 -4px 14px rgba(239, 143, 34, 0.35)">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; box-sizing: border-box">
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 3.1vw, 44px); line-height: 1; text-transform: uppercase">Tem uma obra em mente?<br><span style="color: #ef8f22">Peça seu orçamento</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="Orcamento.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; background: #ef8f22; border-radius: 6px; color: #0e0f11; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 0 24px rgba(239, 143, 34, 0.45)">Solicitar orçamento <span aria-hidden="true">→</span></a>
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 1.5px solid #ef8f22; border-radius: 6px; color: #f2f0eb; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.6" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21z"></path></svg>Falar no WhatsApp</a>
+</div>
+</div>
+</section>
+
+<footer id="contato" style="background: #08090a; border-top: 1px solid #2a2d31">
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; box-sizing: border-box">
+<img src="/_blob/2c9effb21db6c4d9ca9debcc5b281c5a" alt="GRS Indústria Metalúrgica" style="width: 170px; height: auto; display: block">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"></path></svg>[WhatsApp]</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg>[e-mail]</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef8f22" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Paraná e São Paulo</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Siga-nos</span>
+<a href="#" aria-label="Instagram" style="display: flex; color: #f2f0eb; padding: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8"></circle></svg></a>
+<a href="#" aria-label="Facebook" style="display: flex; color: #f2f0eb; padding: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"></path></svg></a>
+<a href="#" aria-label="YouTube" style="display: flex; color: #f2f0eb; padding: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect><path d="M10 9.5l5 2.5-5 2.5z"></path></svg></a>
+<a href="#" aria-label="LinkedIn" style="display: flex; color: #f2f0eb; padding: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7.5 10v7M7.5 7v.1M11.5 17v-7M11.5 13a3 3 0 0 1 6 0v4"></path></svg></a>
+</div>
+</div>
+<div style="border-top: 1px solid #1b1d21">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #9a9a96; box-sizing: border-box">
+<span>© 2026 GRS Indústria Metalúrgica · <a href="#" style="color: #9a9a96">Política de privacidade</a></span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em"><span style="color: #f2f0eb">PT</span> / EN</span>
+</div>
+</div>
+</footer>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"compact":{"editor":"boolean","default":false,"section":"Layout"},"$preview":{"width":1440,"height":3910}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = this.props.compact ?? false;
+return {
+compact: c,
+wide: !c,
+heroH: c ? '680px' : '760px',
+heroPos: c ? '70% center' : 'center center',
+heroScrim: c ? 'linear-gradient(180deg, rgba(14, 15, 17, 0.55) 0%, rgba(14, 15, 17, 0.82) 35%, rgba(14, 15, 17, 0.9) 100%)' : 'linear-gradient(90deg, rgba(14, 15, 17, 0.94) 0%, rgba(14, 15, 17, 0.8) 45%, rgba(14, 15, 17, 0.15) 80%)',
+svcCols: c ? 'minmax(0, 1fr)' : 'repeat(4, minmax(0, 1fr))',
+svcRow: c ? '320px' : '300px',
+featCol: c ? 'auto' : 'span 2',
+featRow: c ? 'auto' : 'span 2',
+featTitle: c ? '20px' : '28px',
+pillarPad: c ? '0' : '40px',
+pillarLine: c ? '0' : '1px solid rgba(239, 143, 34, 0.6)',
+clip: c ? 'none' : 'polygon(14% 0, 100% 0, 100% 100%, 0 100%)',
+phraseLeft: c ? '24px' : '16%'
+};
+}
+}
+</script>
+</body>
+</html>

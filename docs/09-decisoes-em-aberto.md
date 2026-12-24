@@ -1,0 +1,29 @@
+# Decisões em aberto
+
+Quando uma destas for decidida, atualize aqui, troque os marcadores no código e, se for decisão técnica, escreva um ADR.
+
+## Dados da empresa (dependem do cliente)
+
+- [ ] **WhatsApp oficial** → `GRS_WHATSAPP` no `.env` e marcador `[WhatsApp]` no rodapé.
+- [ ] **E-mail oficial** e e-mail que recebe os pedidos → `GRS_EMAIL_PEDIDOS`.
+- [ ] **Instagram e outras redes** (o mockup mostra Instagram, Facebook, YouTube e LinkedIn: confirmar quais existem).
+- [ ] **Prazo de retorno do orçamento** que dá para prometer → marcador `[prazo]` no orçamento e na confirmação.
+- [ ] **Obras reais** para o portfólio: nome, cidade, ano, fotos, se há modelo 3D. As fotos atuais de `resources/images/obras` e os textos `[Nome da obra]`, `[Cidade]`, `[Ano]` são ilustrativos e não podem ir ao ar.
+- [ ] **Prioridade entre os 5 serviços** e clientes típicos de cada um (hoje a quadra está em destaque).
+- [ ] **Números reais** para a faixa de credibilidade (obras entregues, anos, cidades). Sem eles, a faixa não aparece.
+- [ ] **Revisão do inglês** de `docs/08-conteudo.md`.
+- [ ] **Texto da política de privacidade** e quem é o responsável pelos dados (LGPD).
+
+## Produto
+
+- [ ] **"Projetos" e "Galeria" no menu**: o mockup tem os dois. Sugestão: "Projetos" leva à lista de obras e "Galeria" é a mesma lista em modo só fotos, ou sai do menu. Decidir com o cliente na fase 2.
+- [ ] **Cor do botão flutuante de WhatsApp**: hoje laranja (`accent`), coerente com a marca. A referência do cliente usa verde. Laranja até o cliente pedir o contrário.
+- [ ] **Envio automático pelo WhatsApp**: no MVP, a GRS recebe o pedido por e-mail e o visitante continua a conversa por um link `wa.me`. Mandar mensagem automática exige a API oficial do WhatsApp Business (custo e aprovação da Meta). Reavaliar depois do lançamento.
+
+## Técnico (decidir na fase indicada, com ADR)
+
+- [ ] Pacote de campos traduzíveis para o painel (fase 2).
+- [ ] Pacote de fotos e conversões do painel (fase 2).
+- [ ] Analytics: fornecedor e se usa cookies (fase 4).
+- [ ] Hospedagem e deploy: precisa de PHP 8.4, Node para o SSR, MySQL e HTTPS (fase 4).
+- [ ] Domínio e e-mail do domínio (fase 4).

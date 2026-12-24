@@ -1,0 +1,108 @@
+/* GERADO por scripts/build-tokens.mjs a partir de design/tokens/tokens.json. Não edite. */
+
+@theme {
+  /* Só as cores da marca existem: as cores padrão do Tailwind ficam desligadas. */
+  --color-*: initial;
+  --color-bg: #0e0f11;
+  --color-surface: #17191c;
+  --color-surface-raised: #202327;
+  --color-line: #2a2d31;
+  --color-line-strong: #6b6f75;
+  --color-ink: #f2f0eb;
+  --color-ink-muted: #9a9a96;
+  --color-accent: #ef8f22;
+  --color-accent-strong: #f7a440;
+  --color-on-accent: #0e0f11;
+  --color-steel: #bfc1bf;
+  --color-danger: #f07a7a;
+
+  --font-display: "Saira", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-glow-accent: 0 0 24px rgba(239, 143, 34, 0.45);
+  --shadow-glow-line: 0 0 10px rgba(239, 143, 34, 0.9);
+
+  /* Largura máxima do conteúdo e pontos de quebra (README do design system, Espaço e layout). */
+  --container-site: 1280px;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+}
+
+/* Espaços do design system como variáveis, para CSS fora das classes do Tailwind. */
+/* Na escala do Tailwind (base 4px): space-1=1, space-2=2, space-3=4, space-4=6, space-5=12, space-6=24. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 48px;
+  --space-6: 96px;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.3vw, 46px);
+  line-height: 1.08;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.9vw, 40px);
+  line-height: 1.05;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.05;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@utility body {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+@utility body-sm {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
