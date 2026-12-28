@@ -9,6 +9,9 @@ parameters:
         - routes
         - database
         - tests
+    excludePaths:
+        # Só a lista de regras do Pest: arch()->expect() é dinâmico e o PHPStan não consegue ler os tipos.
+        - tests/Arch
     tmpDir: storage/framework/cache/phpstan
     checkMissingCallableSignature: true
     treatPhpDocTypesAsCertain: false

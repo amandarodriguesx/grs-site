@@ -24,6 +24,10 @@ deptrac:
       collectors:
         - type: directory
           value: app/Filament/.*
+    - name: Console
+      collectors:
+        - type: directory
+          value: app/Console/.*
     - name: Models
       collectors:
         - type: directory
@@ -56,6 +60,11 @@ deptrac:
       - Application
       - Domain
       - Infrastructure
+      - Models
+      - Framework
+    Console:
+      - Application
+      - Domain
       - Models
       - Framework
     Models:
