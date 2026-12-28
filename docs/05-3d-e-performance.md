@@ -16,7 +16,9 @@ O 3D é o diferencial do site, mas o site funciona inteiro sem ele. Ele entra na
 
 ## Imagens
 
-- A foto do hero é o LCP: `fetchpriority="high"`, sem `loading="lazy"`, em WebP/AVIF com `srcset` (640, 1024, 1600, 2400px).
+- A foto do hero é o LCP: `fetchpriority="high"`, sem `loading="lazy"`, em AVIF e WebP com `srcset` (640, 1024 e 1600px, porque as fotos atuais vão até 1672px; inclua 2400px quando houver a foto oficial).
+- O `sizes` do hero conta com a altura (`larguraParaCobrir()`): no celular a foto aparece bem mais larga que a tela.
+- As outras fotos do carrossel do hero só entram na página depois do evento `load`.
 - Todas as outras fotos com `loading="lazy"`, `decoding="async"`, `width` e `height` (para não pular layout).
 - O Vite gera os formatos e tamanhos (plugin `vite-imagetools`, instalado na fase 1). Originais em `resources/images/`.
 - Fotos enviadas pelo painel ganham versões menores na hora do upload (conversões do `spatie/laravel-medialibrary` ou equivalente, decidir na fase 2).
@@ -30,7 +32,7 @@ O 3D é o diferencial do site, mas o site funciona inteiro sem ele. Ele entra na
 ## 3D (fase 3)
 
 - **Ferramentas:** Three.js com React Three Fiber e drei. Movimento com GSAP ScrollTrigger e Lenis para o scroll suave.
-- **Onde:** hero da home (uma estrutura metálica que se monta peça por peça com a rolagem, iluminada em laranja), uma cena por serviço e um visualizador nos projetos que tiverem modelo.
+- **Onde:** hero da home, a decidir por causa do carrossel (`docs/09-decisoes-em-aberto.md`) (uma estrutura metálica que se monta peça por peça com a rolagem, iluminada em laranja), uma cena por serviço e um visualizador nos projetos que tiverem modelo.
 - **Modelos:** SketchUp → exportar glTF → Blender (limpar, juntar materiais, reduzir polígonos) → `gltf-transform optimize` com Draco ou Meshopt e texturas KTX2. Guardar em `public/models/`.
 - **Materiais:** aço em `steel` (#bfc1bf) com metalness alto, luz quente em `accent` (#ef8f22), fundo `bg` (#0e0f11). As cores vêm de `design/tokens/tokens.json`, lidas por `lib/tokens.ts`, nunca escritas na cena.
 

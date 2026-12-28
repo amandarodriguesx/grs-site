@@ -115,7 +115,16 @@ Exemplos de texto:
 ## Padrões aprovados no mockup
 
 - **Topo:** wordmark à esquerda, links no centro e "Solicitar orçamento" (`grs-btn--outline` com ícone de calculadora) à direita. O link da página atual fica em `accent` com uma borda inferior de 2px; os outros links reservam a mesma borda transparente, para nada pular. Sem ícone e sem brilho no link ativo. No celular, menu em tela cheia atrás de um botão de 44px.
-- **Hero:** foto de obra entregue em tela cheia com véu escuro da esquerda para a direita; título `display-xl` em 2 linhas (máximo de 760px de largura), linha de apoio, e os botões "Solicitar orçamento" (primário) e "Conheça nossos serviços" (contorno). Termina com uma linha de luz de 3px em `accent`.
+- **Hero:** foto de obra entregue em tela cheia com véu escuro da esquerda para a direita (no celular, de cima para baixo); título `display-xl` em 2 linhas (máximo de 760px de largura), linha de apoio, e os botões "Solicitar orçamento" (primário) e "Conheça nossos serviços" (contorno). Termina com uma linha de luz de 3px em `accent`.
+- **Fundo do hero em carrossel** (aprovado em dezembro de 2026; mockup "Hero E · Carrossel"):
+  - Só a foto muda. Título, texto e botões ficam fixos; nunca um slide com mensagem ou botão próprio.
+  - De 2 a 4 fotos no mesmo estilo (noite, luz quente, aço aparente). A primeira é a mais forte, hoje a do skate. Ordem: pistas de skate, quadras, estruturas metálicas, condomínios. Com uma foto só, o hero fica fixo e sem indicadores; uma foto fora do padrão sai do carrossel.
+  - Troca a cada 7 segundos, com fade de cerca de 1 segundo. Sem deslizar, sem zoom.
+  - Indicadores: só tracinhos de 48 × 3px no canto inferior esquerdo, sem nome nem número visíveis. O atual em `accent` com `glow-line`, os outros em `line-strong`. Cada um é um `<button>` com área de 44px e `aria-label` ("Mostrar foto 2: Quadras"); clicar mostra a foto e para a troca automática. É o jeito de pausar no celular, onde não há mouse (WCAG 2.2.2).
+  - Pausa com o mouse sobre o hero, com o foco do teclado dentro dele e com a aba em segundo plano (`document.visibilityState`).
+  - Com `prefers-reduced-motion: reduce`, fica só a primeira foto, fixa.
+  - A primeira foto carrega com `fetchpriority="high"`; as outras só depois do evento `load`. O carrossel nunca atrasa o título nem o botão de orçamento.
+  - Um componente só (`HeroCarousel` em `components/ui` ou `sections/Hero`) que recebe a lista de fotos: com 1 foto vira imagem fixa.
 - **WhatsApp flutuante:** círculo de 56px em `accent` com ícone em `on-accent`, sempre no canto inferior direito, a `clamp(16px, 2.5vw, 40px)` da borda e acima da área segura do celular. Sombra escura mais um anel de 4px de `accent` a 18%. Tem `aria-label="Falar no WhatsApp"`. Não cobre texto nem botões: em telas estreitas, a seção final ganha espaço embaixo.
 - **Obras entregues:** filtros em botões pequenos (o ativo em `accent` cheio), cards 4:3 com ficha `// Categoria · Cidade · Ano` e nome abaixo da foto.
 - **Como trabalhamos:** 4 passos com número grande em Saira itálico `accent`, linha de 2px no topo de cada passo (a do primeiro em `accent`).
@@ -138,6 +147,7 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-glow-soft` (orçamento no topo e faixa do convite final), `shadow-fab` (só o WhatsApp flutuante) |
 | Véus sobre fotos | `scrim-hero`, `scrim-top`, `scrim-card`, `scrim-side` |
 | Recorte inclinado do Sobre | `lg:clip-slant` |
+| Ponto da foto que nunca é cortado | `focal-*`, uma por foto (ex.: `focal-hero-skate`) |
 | Espaços | escala do Tailwind: space-1 = `1`, space-2 = `2`, space-3 = `4`, space-4 = `6`, space-5 = `12`, space-6 = `24` (ex.: `px-4 lg:px-12`, `py-12 lg:py-24`) |
 | Largura do conteúdo | `max-w-site` (1280px) |
 | Pontos de quebra | `sm` 640, `md` 768, `lg` 1024, `xl` 1440 |
