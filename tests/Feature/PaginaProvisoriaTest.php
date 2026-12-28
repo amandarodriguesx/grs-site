@@ -16,6 +16,6 @@ test('a página inicial responde com os textos em português', function (): void
             ->where('textos.botao', 'Solicitar orçamento'));
 });
 
-test('o público não tem cadastro, login nem área logada', function (string $caminho): void {
+test('o público não tem cadastro, login, área logada nem página interna', function (string $caminho): void {
     get($caminho)->assertNotFound();
-})->with(['/register', '/login', '/dashboard', '/settings/profile', '/admin/register']);
+})->with(['/register', '/login', '/dashboard', '/settings/profile', '/admin/register', '/componentes']);
