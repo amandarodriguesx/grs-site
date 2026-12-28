@@ -1,27 +1,23 @@
-import { Head } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/Button';
+import { useT } from '@/i18n/useT';
+import { Metadados } from '@/layouts/Metadados';
 
-type Props = {
-    name: string;
-    textos: {
-        titulo_linha_1: string;
-        titulo_linha_2: string;
-        botao: string;
-    };
-};
+/** Página provisória da fase 0b: prova tokens, fontes, idiomas e SSR. A Home a substitui na etapa 5. */
+export default function Provisoria() {
+    const { name } = usePage().props;
+    const t = useT();
 
-/** Página provisória da fase 0b: prova tokens, fontes e SSR. A Home da fase 1 a substitui. */
-export default function Provisoria({ name, textos }: Props) {
     return (
         <>
-            <Head title={name} />
+            <Metadados title={name} />
             <main className="mx-auto flex min-h-screen max-w-site flex-col items-start justify-center gap-6 px-4 lg:px-12">
                 <img src="/brand/grs-wordmark.svg" alt={name} width={1957} height={606} className="h-7 w-auto lg:h-9" />
                 <h1 className="display-xl">
-                    {textos.titulo_linha_1}
-                    <span className="block text-accent">{textos.titulo_linha_2}</span>
+                    {t('provisoria.titulo_linha_1')}
+                    <span className="block text-accent">{t('provisoria.titulo_linha_2')}</span>
                 </h1>
-                <Button>{textos.botao}</Button>
+                <Button>{t('provisoria.botao')}</Button>
             </main>
         </>
     );

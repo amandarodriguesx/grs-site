@@ -6,15 +6,17 @@ use Inertia\Testing\AssertableInertia;
 
 use function Pest\Laravel\get;
 
-test('a página inicial responde com os textos em português', function (): void {
-    get('/')
+test('a página inicial responde com os textos do idioma do endereço', function (string $caminho, string $titulo, string $botao): void {
+    get($caminho)
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $pagina): AssertableInertia => $pagina
             ->component('Provisoria')
-            ->where('textos.titulo_linha_1', 'Soluções completas')
-            ->where('textos.titulo_linha_2', 'para grandes projetos')
-            ->where('textos.botao', 'Solicitar orçamento'));
-});
+            ->where('textos.provisoria.titulo_linha_1', $titulo)
+            ->where('textos.provisoria.botao', $botao));
+})->with([
+    'português' => ['/', 'Soluções completas', 'Solicitar orçamento'],
+    'inglês' => ['/en', 'Complete solutions', 'Request a quote'],
+]);
 
 test('o público não tem cadastro, login, área logada nem página interna', function (string $caminho): void {
     get($caminho)->assertNotFound();

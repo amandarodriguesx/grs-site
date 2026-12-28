@@ -146,7 +146,7 @@ resources/js/
 
 - Português em `/`, inglês em `/en`. URLs traduzidas: `/servicos/quadras-de-futebol-sintetico` e `/en/services/synthetic-turf-football-courts`.
 - Um middleware lê o prefixo e define o idioma. As rotas são declaradas uma vez e registradas para os dois idiomas.
-- Textos de interface em `lang/pt_BR/*.php` e `lang/en/*.php`, enviados ao React como prop compartilhada só com os grupos que a página usa.
+- Textos de interface em `lang/pt_BR/*.php` e `lang/en/*.php`. O controller diz quais grupos a página usa, com `$this->pagina('Home', ['home'])`, e o React lê com `t('home.hero.titulo')`. Os grupos ficam listados em `config/grs.php`, e `sail npm run textos` gera os tipos das chaves.
 - Conteúdo do painel (obras, serviços) traduzível por campo; o painel mostra as duas línguas lado a lado.
 - Toda página tem `hreflang` e `canonical` no `<Head>`, gerados no SSR.
 - O pedido de orçamento guarda o idioma em que foi feito.

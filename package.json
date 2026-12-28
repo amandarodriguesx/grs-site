@@ -10,10 +10,12 @@
         "tokens": "node scripts/build-tokens.mjs",
         "tokens:check": "node scripts/build-tokens.mjs --check",
         "rotas": "php artisan wayfinder:generate --with-form",
+        "textos": "php artisan grs:gerar-tipos-dos-textos",
+        "textos:check": "php artisan grs:gerar-tipos-dos-textos --check",
         "lint": "eslint . --max-warnings=0",
         "types": "tsc --noEmit",
         "test": "vitest run",
-        "check": "npm run tokens:check && npm run rotas && npm run lint && npm run types && npm run test && npm run build && npm run build:ssr"
+        "check": "npm run tokens:check && npm run rotas && npm run textos:check && npm run lint && npm run types && npm run test && npm run build && npm run build:ssr"
     },
     "dependencies": {
         "@inertiajs/react": "^3.12.0",

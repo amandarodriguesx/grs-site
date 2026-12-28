@@ -34,6 +34,7 @@ sail composer check        # Pint, PHPStan, deptrac e Pest: tudo do backend
 sail npm run check         # tokens, ESLint, tipos e build: tudo do front
 sail artisan test --filter=Nome   # um teste só
 sail npm run tokens        # regenera o CSS dos tokens depois de mudar design/tokens/tokens.json
+sail npm run textos        # regenera os tipos dos textos depois de mudar lang/ ou config/grs.php
 ```
 
 Mailpit (e-mails de teste): http://localhost:8025. Site: http://localhost. Painel: http://localhost/admin.
