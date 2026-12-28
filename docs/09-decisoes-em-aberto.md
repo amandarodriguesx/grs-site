@@ -27,3 +27,4 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 - [ ] Analytics: fornecedor e se usa cookies (fase 4).
 - [ ] Hospedagem e deploy: precisa de PHP 8.4, Node para o SSR, MySQL e HTTPS (fase 4).
 - [ ] Domínio e e-mail do domínio (fase 4).
+- [ ] **Retirar a exceção do `openspout`** (GHSA-84qc-g7hh-cwgg) de `config.audit.ignore` no `composer.json` quando o Filament aceitar o `openspout` 5. A falha é ao ler XLSX ou ODS, coisa que o site não faz. Enquanto a exceção existir, **não use a importação de planilhas** no painel; exportar não é afetado. Aprovada em 24/12/2026.

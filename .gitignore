@@ -1,4 +1,3 @@
-# Do kit GRS. Na fase 0b, junte com o .gitignore do Laravel.
 .env
 .env.backup
 .env.production
@@ -18,3 +17,20 @@
 .idea/shelf
 .DS_Store
 Thumbs.db
+
+# Laravel
+/.phpunit.cache
+/public/fonts-manifest.dev.json
+/resources/js/actions
+/resources/js/routes
+/resources/js/wayfinder
+/auth.json
+npm-debug.log
+/.vscode
+/.fleet
+/.zed
+
+# Arquivos que o Filament publica a cada composer install
+/public/css/filament
+/public/js/filament
+/public/fonts/filament
