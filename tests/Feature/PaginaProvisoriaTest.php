@@ -6,7 +6,7 @@ use Inertia\Testing\AssertableInertia;
 
 use function Pest\Laravel\get;
 
-test('cada página responde no idioma do endereço, com os textos do layout', function (string $caminho, string $nome, string $botao): void {
+test('cada página provisória responde no idioma do endereço, com os textos do layout', function (string $caminho, string $nome, string $botao): void {
     get($caminho)
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $pagina): AssertableInertia => $pagina
@@ -14,8 +14,6 @@ test('cada página responde no idioma do endereço, com os textos do layout', fu
             ->where('pagina', $nome)
             ->where('textos.layout.cta.orcamento', $botao));
 })->with([
-    ['/', 'inicio', 'Solicitar orçamento'],
-    ['/en', 'inicio', 'Request a quote'],
     ['/orcamento', 'orcamento', 'Solicitar orçamento'],
     ['/en/quote', 'orcamento', 'Request a quote'],
     ['/privacidade', 'privacidade', 'Solicitar orçamento'],

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\Compartilhado\Idioma;
 use App\Http\Controllers\ComponentesController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaginaProvisoriaController;
 use App\Http\Middleware\DefinirIdioma;
 use Illuminate\Support\Facades\Route;
@@ -19,8 +20,9 @@ foreach (Idioma::cases() as $idioma) {
         ->prefix($idioma->prefixoDaUrl())
         ->middleware(DefinirIdioma::class.':'.$idioma->value)
         ->group(function () use ($endereco): void {
-            // Provisórias até as etapas 5 (início), 8 (orçamento) e 9 (privacidade) da fase 1.
-            Route::get('/', PaginaProvisoriaController::class)->name('inicio');
+            Route::get('/', HomeController::class)->name('inicio');
+
+            // Provisórias até as etapas 8 (orçamento) e 9 (privacidade) da fase 1.
             Route::get($endereco('orcamento', 'quote'), PaginaProvisoriaController::class)->name('orcamento');
             Route::get($endereco('privacidade', 'privacy'), PaginaProvisoriaController::class)->name('privacidade');
         });

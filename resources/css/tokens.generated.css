@@ -139,7 +139,7 @@
 @utility scrim-hero {
   background-image: linear-gradient(180deg, rgba(14, 15, 17, 0.55) 0%, rgba(14, 15, 17, 0.82) 35%, rgba(14, 15, 17, 0.9) 100%);
   @media (width >= 1024px) {
-    background-image: linear-gradient(90deg, rgba(14, 15, 17, 0.94) 0%, rgba(14, 15, 17, 0.8) 45%, rgba(14, 15, 17, 0.15) 80%);
+    background-image: linear-gradient(90deg, rgba(14, 15, 17, 0.94) 0%, rgba(14, 15, 17, 0.8) 40%, rgba(14, 15, 17, 0.15) 80%);
   }
 }
 
@@ -157,4 +157,46 @@
 
 @utility clip-slant {
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@utility focal-hero-quadra {
+  object-position: 70% center;
+  @media (width >= 1024px) {
+    object-position: center;
+  }
+}
+
+@utility focal-hero-skate {
+  object-position: 88% 28%;
+  @media (width >= 1024px) {
+    object-position: center 28%;
+  }
+}
+
+@utility focal-hero-estrutura {
+  object-position: center 48%;
+}
+
+@utility focal-hero-condominio {
+  object-position: center 58%;
+}
+
+@utility focal-servico-quadra {
+  object-position: center 55%;
+}
+
+@utility focal-servico-skate {
+  object-position: 60% 55%;
+}
+
+@utility focal-servico-parkour {
+  object-position: 55% 35%;
+}
+
+@utility focal-servico-estrutura {
+  object-position: center 40%;
+}
+
+@utility focal-servico-laser {
+  object-position: 45% 55%;
 }

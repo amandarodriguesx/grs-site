@@ -8,7 +8,7 @@
  *
  * Saída: um bloco @theme do Tailwind 4 (cores, fontes, cantos, sombras, container,
  * pontos de quebra) e um @utility por estilo de texto (display-xl, label...), véu de foto
- * (scrim-hero...) e recorte (clip-slant).
+ * (scrim-hero...), recorte (clip-slant) e ponto focal de foto (focal-hero-quadra...).
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -87,23 +87,21 @@ for (const group of tokens.type.groups) {
     out('}');
   }
 }
-for (const t of tokens.scrim.tokens) {
+/** Um @utility com uma propriedade só, com valor próprio a partir de 1024px quando o token tem `desktop`. */
+const utility = (t, property) => {
   out('');
   out(`@utility ${t.name} {`);
-  out(`  background-image: ${t.value};`);
+  out(`  ${property}: ${t.value};`);
   if (t.desktop) {
     out('  @media (width >= 1024px) {');
-    out(`    background-image: ${t.desktop};`);
+    out(`    ${property}: ${t.desktop};`);
     out('  }');
   }
   out('}');
-}
-for (const t of tokens.clip.tokens) {
-  out('');
-  out(`@utility ${t.name} {`);
-  out(`  clip-path: ${t.value};`);
-  out('}');
-}
+};
+for (const t of tokens.scrim.tokens) utility(t, 'background-image');
+for (const t of tokens.clip.tokens) utility(t, 'clip-path');
+for (const t of tokens.focal.tokens) utility(t, 'object-position');
 out('');
 
 const css = lines.join('\n');
