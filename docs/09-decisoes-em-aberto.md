@@ -4,9 +4,9 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 
 ## Dados da empresa (dependem do cliente)
 
-- [ ] **WhatsApp oficial** → `GRS_WHATSAPP` no `.env` e marcador `[WhatsApp]` no rodapé.
-- [ ] **E-mail oficial** e e-mail que recebe os pedidos → `GRS_EMAIL_PEDIDOS`.
-- [ ] **Instagram e outras redes** (o mockup mostra Instagram, Facebook, YouTube e LinkedIn: confirmar quais existem).
+- [ ] **WhatsApp oficial** → `GRS_WHATSAPP` no `.env` e marcador `[WhatsApp]` no rodapé. Sem ele, os botões abrem o WhatsApp sem destinatário: não pode ir ao ar assim.
+- [ ] **E-mail oficial**, que aparece no rodapé → `GRS_EMAIL_CONTATO` e marcador `[e-mail]`. O que recebe os pedidos pode ser outro → `GRS_EMAIL_PEDIDOS`.
+- [ ] **Instagram e outras redes** (o mockup mostra Instagram, Facebook, YouTube e LinkedIn: confirmar quais existem). O "Siga-nos" fica fora do rodapé até lá.
 - [ ] **Prazo de retorno do orçamento** que dá para prometer → marcador `[prazo]` no orçamento e na confirmação.
 - [ ] **Obras reais** para o portfólio: nome, cidade, ano, fotos, se há modelo 3D. As fotos atuais de `resources/images/obras` e os textos `[Nome da obra]`, `[Cidade]`, `[Ano]` são ilustrativos e não podem ir ao ar.
 - [ ] **Prioridade entre os 5 serviços** e clientes típicos de cada um (hoje a quadra está em destaque).

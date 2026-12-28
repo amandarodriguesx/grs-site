@@ -10,11 +10,19 @@ use Illuminate\Support\Facades\Route;
 
 // Cada página pública é declarada uma vez e registrada nos dois idiomas: pt.* e en.* (ADR 0005).
 foreach (Idioma::cases() as $idioma) {
+    $endereco = fn (string $portugues, string $ingles): string => match ($idioma) {
+        Idioma::Portugues => $portugues,
+        Idioma::Ingles => $ingles,
+    };
+
     Route::name($idioma->sigla().'.')
         ->prefix($idioma->prefixoDaUrl())
         ->middleware(DefinirIdioma::class.':'.$idioma->value)
-        ->group(function (): void {
+        ->group(function () use ($endereco): void {
+            // Provisórias até as etapas 5 (início), 8 (orçamento) e 9 (privacidade) da fase 1.
             Route::get('/', PaginaProvisoriaController::class)->name('inicio');
+            Route::get($endereco('orcamento', 'quote'), PaginaProvisoriaController::class)->name('orcamento');
+            Route::get($endereco('privacidade', 'privacy'), PaginaProvisoriaController::class)->name('privacidade');
         });
 }
 

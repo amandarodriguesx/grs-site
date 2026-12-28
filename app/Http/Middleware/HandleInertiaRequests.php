@@ -20,6 +20,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'contato' => config('grs.contato'),
             // Só na hora de responder: o idioma é definido pelo middleware da rota, que roda depois deste.
             'idioma' => fn (): array => $this->idioma($request),
         ];

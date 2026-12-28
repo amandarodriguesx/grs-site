@@ -8,6 +8,13 @@
         @apply bg-bg;
         /* Caixas de seleção, listas e barra de rolagem do navegador na versão escura. */
         color-scheme: dark;
+        /* As âncoras param abaixo do topo fixo. */
+        scroll-padding-top: --spacing(19);
+    }
+
+    /* Com o menu do celular aberto, a página de trás não rola. */
+    html:has(dialog[open]) {
+        overflow: hidden;
     }
 
     body {
