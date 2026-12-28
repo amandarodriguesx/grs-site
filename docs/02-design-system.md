@@ -135,7 +135,7 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `title`, `body`, `body-sm`, `label` |
 | Famílias | `font-display`, `font-sans`, `font-mono` |
 | Cantos | `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-pill` |
-| Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-fab` (só o WhatsApp flutuante) |
+| Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-glow-soft` (orçamento no topo e faixa do convite final), `shadow-fab` (só o WhatsApp flutuante) |
 | Véus sobre fotos | `scrim-hero`, `scrim-top`, `scrim-card`, `scrim-side` |
 | Recorte inclinado do Sobre | `lg:clip-slant` |
 | Espaços | escala do Tailwind: space-1 = `1`, space-2 = `2`, space-3 = `4`, space-4 = `6`, space-5 = `12`, space-6 = `24` (ex.: `px-4 lg:px-12`, `py-12 lg:py-24`) |

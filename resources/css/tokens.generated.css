@@ -30,6 +30,7 @@
 
   --shadow-*: initial;
   --shadow-glow-accent: 0 0 24px rgba(239, 143, 34, 0.45);
+  --shadow-glow-soft: 0 0 14px rgba(239, 143, 34, 0.35);
   --shadow-glow-line: 0 0 10px rgba(239, 143, 34, 0.9);
   --shadow-fab: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(239, 143, 34, 0.18);
 
