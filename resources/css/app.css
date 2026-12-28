@@ -6,6 +6,8 @@
 @layer base {
     html {
         @apply bg-bg;
+        /* Caixas de seleção, listas e barra de rolagem do navegador na versão escura. */
+        color-scheme: dark;
     }
 
     body {

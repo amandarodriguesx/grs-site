@@ -4,6 +4,8 @@
   /* Só as cores da marca existem: as cores padrão do Tailwind ficam desligadas. */
   --color-*: initial;
   --color-bg: #0e0f11;
+  --color-bg-deep: #08090a;
+  --color-surface-low: #121316;
   --color-surface: #17191c;
   --color-surface-raised: #202327;
   --color-line: #2a2d31;
@@ -29,6 +31,7 @@
   --shadow-*: initial;
   --shadow-glow-accent: 0 0 24px rgba(239, 143, 34, 0.45);
   --shadow-glow-line: 0 0 10px rgba(239, 143, 34, 0.9);
+  --shadow-fab: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(239, 143, 34, 0.18);
 
   /* Largura máxima do conteúdo e pontos de quebra (README do design system, Espaço e layout). */
   --container-site: 1280px;
@@ -48,6 +51,15 @@
   --space-4: 24px;
   --space-5: 48px;
   --space-6: 96px;
+}
+
+@utility display-2xl {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 80px);
+  line-height: 0.92;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
 }
 
 @utility display-xl {
@@ -73,6 +85,22 @@
   font-family: var(--font-display);
   font-size: clamp(24px, 2.2vw, 30px);
   line-height: 1.05;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility card-title-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.1;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -105,4 +133,27 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@utility scrim-hero {
+  background-image: linear-gradient(180deg, rgba(14, 15, 17, 0.55) 0%, rgba(14, 15, 17, 0.82) 35%, rgba(14, 15, 17, 0.9) 100%);
+  @media (width >= 1024px) {
+    background-image: linear-gradient(90deg, rgba(14, 15, 17, 0.94) 0%, rgba(14, 15, 17, 0.8) 45%, rgba(14, 15, 17, 0.15) 80%);
+  }
+}
+
+@utility scrim-top {
+  background-image: linear-gradient(180deg, rgba(14, 15, 17, 0.85), rgba(14, 15, 17, 0));
+}
+
+@utility scrim-card {
+  background-image: linear-gradient(180deg, rgba(14, 15, 17, 0.1) 25%, rgba(14, 15, 17, 0.92) 85%);
+}
+
+@utility scrim-side {
+  background-image: linear-gradient(90deg, rgba(14, 15, 17, 0.85) 20%, rgba(14, 15, 17, 0.1) 80%);
+}
+
+@utility clip-slant {
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
 }

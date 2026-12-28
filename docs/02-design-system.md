@@ -128,13 +128,16 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | Token | Classe |
 | --- | --- |
 | `bg`, `surface`, `surface-raised` | `bg-bg`, `bg-surface`, `bg-surface-raised` |
+| `bg-deep` (rodapé), `surface-low` (bloco Sobre) | `bg-bg-deep`, `bg-surface-low` |
 | `ink`, `ink-muted`, `steel` | `text-ink`, `text-ink-muted`, `text-steel` |
 | `accent`, `accent-strong`, `on-accent` | `bg-accent`, `hover:bg-accent-strong`, `text-on-accent`, `border-accent` |
 | `line`, `line-strong`, `danger` | `border-line`, `border-line-strong`, `text-danger` |
-| Estilos de texto | `display-xl`, `display-lg`, `heading`, `title`, `body`, `body-sm`, `label` |
+| Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `title`, `body`, `body-sm`, `label` |
 | Famílias | `font-display`, `font-sans`, `font-mono` |
 | Cantos | `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-pill` |
-| Sombras | `shadow-glow-accent`, `shadow-glow-line` |
+| Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-fab` (só o WhatsApp flutuante) |
+| Véus sobre fotos | `scrim-hero`, `scrim-top`, `scrim-card`, `scrim-side` |
+| Recorte inclinado do Sobre | `lg:clip-slant` |
 | Espaços | escala do Tailwind: space-1 = `1`, space-2 = `2`, space-3 = `4`, space-4 = `6`, space-5 = `12`, space-6 = `24` (ex.: `px-4 lg:px-12`, `py-12 lg:py-24`) |
 | Largura do conteúdo | `max-w-site` (1280px) |
 | Pontos de quebra | `sm` 640, `md` 768, `lg` 1024, `xl` 1440 |
@@ -142,5 +145,5 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 - `bronze` não vira classe: só existe dentro dos SVGs da logo.
 - As fontes vêm do Google Fonts com `display=swap`, carregadas no `app.blade.php` com `preconnect`.
 - Os componentes de referência (`design/components/`) mostram as classes CSS do design system. No React, eles viram componentes em `resources/js/components/ui/` com as mesmas variantes e regras.
-- Ícones: `lucide-react`, `strokeWidth={1.5}`.
+- Ícones: `lucide-react`, sempre pelo componente `Icon` (traço de 1,5). Bola, skate, corte a laser e WhatsApp não têm equivalente no Lucide e estão em `components/ui/icones.ts`, com os traços do mockup.
 - Logos e ícones do site: `public/brand/`. Fotos: `resources/images/` (passam pelo Vite, que gera WebP e tamanhos).
