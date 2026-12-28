@@ -16,3 +16,9 @@ indent_size = 2
 
 [*.{ts,tsx,js,mjs,css}]
 indent_size = 4
+
+[{composer,package,package-lock,tsconfig}.json]
+indent_size = 4
+
+[{compose,docker-compose}.{yml,yaml}]
+indent_size = 4
