@@ -16,7 +16,7 @@ O 3D é o diferencial do site, mas o site funciona inteiro sem ele. Ele entra na
 
 ## Imagens
 
-- A foto do hero é o LCP: `fetchpriority="high"`, sem `loading="lazy"`, em AVIF e WebP com `srcset` (640, 1024 e 1600px, porque as fotos atuais vão até 1672px; inclua 2400px quando houver a foto oficial).
+- A foto do hero é o LCP: `fetchpriority="high"`, sem `loading="lazy"`, em AVIF e WebP com `srcset` (640, 1024, 1600 e 2400px, até a largura do original).
 - O `sizes` do hero conta com a altura (`larguraParaCobrir()`): no celular a foto aparece bem mais larga que a tela.
 - As outras fotos do carrossel do hero só entram na página depois do evento `load`.
 - Todas as outras fotos com `loading="lazy"`, `decoding="async"`, `width` e `height` (para não pular layout).

@@ -167,9 +167,9 @@
 }
 
 @utility focal-hero-skate {
-  object-position: 88% 28%;
+  object-position: 66% 30%;
   @media (width >= 1024px) {
-    object-position: center 28%;
+    object-position: center 30%;
   }
 }
 

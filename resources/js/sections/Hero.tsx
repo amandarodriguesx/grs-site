@@ -5,9 +5,9 @@ import { useT } from '@/i18n/useT';
 import { larguraParaCobrir, montarFoto } from '@/lib/foto';
 import { useRotas } from '@/sections/useRotas';
 import quadra from '../../images/hero/hero-quadra.jpg?w=640;1024;1600&format=avif;webp;jpg&as=picture';
+import skate from '../../images/hero/hero-skate.jpg?w=640;1024;1600;2400&format=avif;webp;jpg&as=picture';
 import condominio from '../../images/obras/quadra.jpg?w=640;1200&format=avif;webp;jpg&as=picture';
 import estrutura from '../../images/servicos/estrutura.jpg?w=400;800;1200&format=avif;webp;jpg&as=picture';
-import skate from '../../images/sobre/sobre-skate.jpg?w=640;1024;1600&format=avif;webp;jpg&as=picture';
 
 /** A ordem é a do design system. Uma foto fora do padrão (noite, luz quente, aço) sai da lista. */
 const FOTOS = [
