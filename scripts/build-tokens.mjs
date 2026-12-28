@@ -7,7 +7,8 @@
  * O CI roda `npm run tokens:check` e falha se o arquivo gerado estiver desatualizado.
  *
  * Saída: um bloco @theme do Tailwind 4 (cores, fontes, cantos, sombras, container,
- * pontos de quebra) e um @utility por estilo de texto (display-xl, label...).
+ * pontos de quebra) e um @utility por estilo de texto (display-xl, label...), véu de foto
+ * (scrim-hero...) e recorte (clip-slant).
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -23,6 +24,7 @@ const checkOnly = process.argv.includes('--check');
  * Vem do README do design system, seção Tipografia.
  */
 const FLUID_MIN = {
+  'display-2xl': { min: '44px', vw: '6vw' },
   'display-xl': { min: '28px', vw: '3.3vw' },
   'display-lg': { min: '28px', vw: '2.9vw' },
   heading: { min: '24px', vw: '2.2vw' },
@@ -84,6 +86,23 @@ for (const group of tokens.type.groups) {
     if (group.family === 'display' || s.name === 'label') out('  text-transform: uppercase;');
     out('}');
   }
+}
+for (const t of tokens.scrim.tokens) {
+  out('');
+  out(`@utility ${t.name} {`);
+  out(`  background-image: ${t.value};`);
+  if (t.desktop) {
+    out('  @media (width >= 1024px) {');
+    out(`    background-image: ${t.desktop};`);
+    out('  }');
+  }
+  out('}');
+}
+for (const t of tokens.clip.tokens) {
+  out('');
+  out(`@utility ${t.name} {`);
+  out(`  clip-path: ${t.value};`);
+  out('}');
 }
 out('');
 
