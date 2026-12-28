@@ -4,6 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        {{-- O Vite e o Inertia leem daqui o nonce dos estilos que criam no navegador. --}}
+        <meta property="csp-nonce" nonce="{{ Vite::cspNonce() }}">
+
         <link rel="icon" href="/brand/grs-icone-512.png" type="image/png" sizes="512x512">
         <link rel="apple-touch-icon" href="/brand/grs-icone-180.png">
 
