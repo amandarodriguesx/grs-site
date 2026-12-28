@@ -10,7 +10,7 @@ use Inertia\Response;
 abstract class Controller
 {
     /**
-     * Abre uma página do site com os textos que ela usa, no idioma da rota.
+     * Abre uma página do site com os textos do layout e os que ela usa, no idioma da rota.
      *
      * @param  list<string>  $gruposDeTexto  arquivos de lang/, listados em config/grs.php
      * @param  array<string, mixed>  $props
@@ -19,7 +19,7 @@ abstract class Controller
     {
         $textos = [];
 
-        foreach ($gruposDeTexto as $grupo) {
+        foreach (['layout', ...$gruposDeTexto] as $grupo) {
             $textos[$grupo] = __($grupo);
         }
 

@@ -14,6 +14,8 @@ Marcadores entre colchetes (`[prazo]`, `[WhatsApp]`, `[Cidade]`) são dados que 
 | nav.projetos | Projetos | Projects |
 | nav.galeria | Galeria | Gallery |
 | nav.contato | Contato | Contact |
+| nav.pular (só no teclado) | Pular para o conteúdo | Skip to content |
+| nav.abrir_menu / nav.fechar_menu (leitor de tela) | Abrir menu / Fechar menu | Open menu / Close menu |
 | cta.orcamento | Solicitar orçamento | Request a quote |
 | cta.whatsapp | Falar no WhatsApp | Chat on WhatsApp |
 | footer.regiao | Paraná e São Paulo | Paraná and São Paulo, Brazil |

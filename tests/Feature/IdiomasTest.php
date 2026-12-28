@@ -27,6 +27,14 @@ test('o idioma do endereço vale para o HTML, o canonical e o hreflang', functio
     'inglês' => ['/en', 'en'],
 ]);
 
+test('o seletor de idioma leva à mesma página, com o endereço traduzido', function (): void {
+    get('/en/quote')->assertInertia(fn (AssertableInertia $pagina): AssertableInertia => $pagina
+        ->where('idioma.alternativas', [
+            ['tag' => 'pt-BR', 'url' => url('/orcamento')],
+            ['tag' => 'en', 'url' => url('/en/quote')],
+        ]));
+});
+
 test('o canonical ignora o que vem depois da interrogação', function (): void {
     get('/en?utm_source=teste')->assertInertia(fn (AssertableInertia $pagina): AssertableInertia => $pagina
         ->where('idioma.canonical', url('/en')));
