@@ -4,7 +4,7 @@ import { Imagem } from '@/components/ui/Imagem';
 import { useAbaVisivel, usePaginaCarregada, useReduzirMovimento } from '@/lib/navegador';
 import type { Foto } from '@/types/foto';
 
-const INTERVALO = 7000;
+const INTERVALO = 4000;
 
 type Props = {
     /** A primeira é a principal. Com uma só, o fundo fica fixo e sem indicadores. */

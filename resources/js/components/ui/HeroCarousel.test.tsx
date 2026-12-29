@@ -44,15 +44,15 @@ const passar = (segundos: number) => act(() => vi.advanceTimersByTime(segundos *
 const naTela = () => screen.getByRole('img').getAttribute('alt');
 const secao = () => screen.getByRole('link').closest('section') as HTMLElement;
 
-test('troca de foto a cada 7 segundos e volta à primeira', () => {
+test('troca de foto a cada 4 segundos e volta à primeira', () => {
     abrir();
     expect(naTela()).toBe('Foto de Quadras');
 
-    passar(6);
+    passar(3);
     expect(naTela()).toBe('Foto de Quadras');
     passar(1);
     expect(naTela()).toBe('Foto de Skate');
-    passar(14);
+    passar(8);
     expect(naTela()).toBe('Foto de Quadras');
 });
 
