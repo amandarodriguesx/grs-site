@@ -20,7 +20,7 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 - [ ] **Cor do botão flutuante de WhatsApp**: hoje laranja (`accent`), coerente com a marca. A referência do cliente usa verde. Laranja até o cliente pedir o contrário.
 - [ ] **Envio automático pelo WhatsApp**: no MVP, a GRS recebe o pedido por e-mail e o visitante continua a conversa por um link `wa.me`. Mandar mensagem automática exige a API oficial do WhatsApp Business (custo e aprovação da Meta). Reavaliar depois do lançamento.
 - [ ] **Hero: carrossel ou cena 3D** (fase 3). O carrossel de fotos, aprovado em dezembro de 2026, ocupa o lugar onde a fase 3 previa a estrutura 3D que se monta com a rolagem. Decidir se a cena substitui o carrossel, vira um dos quadros ou vai para outra seção.
-- [ ] **Fotos oficiais do carrossel**: quatro, na horizontal e com pelo menos 2400px de largura. As de estrutura e condomínio têm 1200px e perdem nitidez em tela grande. Hoje as fotos se repetem mais abaixo na home.
+- [ ] **Fotos oficiais do carrossel**: quatro, na horizontal e com pelo menos 2400px de largura. As atuais têm 2688px, mas foram geradas por IA (Gemini, 27/12/2026) e servem só de ilustração.
 
 ## Técnico (decidir na fase indicada, com ADR)
 

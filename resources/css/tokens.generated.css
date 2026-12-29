@@ -160,10 +160,7 @@
 }
 
 @utility focal-hero-quadra {
-  object-position: 70% center;
-  @media (width >= 1024px) {
-    object-position: center;
-  }
+  object-position: 68% 20%;
 }
 
 @utility focal-hero-skate {
@@ -174,11 +171,11 @@
 }
 
 @utility focal-hero-estrutura {
-  object-position: center 48%;
+  object-position: 70% 20%;
 }
 
 @utility focal-hero-condominio {
-  object-position: center 58%;
+  object-position: 76% 80%;
 }
 
 @utility focal-servico-quadra {
