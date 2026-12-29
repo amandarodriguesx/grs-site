@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from '@/components/ui/Icon';
+import { Imagem } from '@/components/ui/Imagem';
 import type { Foto } from '@/types/foto';
 
 type Props = {
@@ -21,11 +22,8 @@ export function ServiceCard({ title, description, cta, href, photo, icon, featur
             href={href}
             className="group relative flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-md border border-line bg-surface p-5 transition-colors duration-150 hover:border-accent/70 motion-reduce:transition-none lg:min-h-75"
         >
-            <img
-                {...photo}
-                alt={photo.alt}
-                loading="lazy"
-                decoding="async"
+            <Imagem
+                foto={photo}
                 className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span aria-hidden="true" className="absolute inset-0 scrim-card" />

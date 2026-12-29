@@ -13,7 +13,7 @@ final class PaginaProvisoriaController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        return $this->pagina('Provisoria', ['provisoria'], [
+        return $this->pagina('Provisoria', [], [
             'pagina' => Str::after((string) $request->route()?->getName(), '.'),
         ]);
     }

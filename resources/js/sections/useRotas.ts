@@ -12,6 +12,8 @@ export function useRotas() {
     return {
         inicio,
         orcamento: rotas.orcamento.url(),
+        /** Abre o orçamento com o serviço já marcado. */
+        orcamentoDe: (servico: string) => rotas.orcamento.url({ query: { servico } }),
         privacidade: rotas.privacidade.url(),
         naHome,
         /** Na home, a âncora só rola a página. Nas outras, leva à home e depois rola. */

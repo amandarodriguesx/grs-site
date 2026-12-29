@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
+import { imagetools } from 'vite-imagetools';
 
 export default defineConfig({
     plugins: [
@@ -11,6 +12,10 @@ export default defineConfig({
         inertia(),
         react(),
         tailwindcss(),
+        // Fotos em qualidade 75: em AVIF, quase igual ao original pela metade do peso (ADR 0012).
+        imagetools({
+            defaultDirectives: (foto) => new URLSearchParams(foto.searchParams.has('as') ? { quality: '75' } : {}),
+        }),
         wayfinder({ formVariants: true }),
     ],
     server: {

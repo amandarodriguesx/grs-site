@@ -29,7 +29,7 @@ A ordem muda um pouco em relação ao roadmap: os idiomas vêm antes do layout, 
    *Conferir:* `/` e `/en`.
 3. **Layout do site.** Topo, menu de celular em tela cheia, convite final, rodapé, WhatsApp flutuante e seletor PT/EN. Redes sociais ficam escondidas até o cliente confirmar quais existem.
    *Conferir:* menu no celular, navegação só pelo teclado e troca de idioma.
-4. **Home, parte 1.** Hero e grade de serviços, com `vite-imagetools` gerando WebP e AVIF em vários tamanhos.
+4. **Home, parte 1.** Hero com carrossel de fotos (incluído em 27/12/2026, `docs/02-design-system.md`) e grade de serviços, com `vite-imagetools` gerando WebP e AVIF em vários tamanhos.
    *Conferir:* lado a lado com o mockup, em 390px e 1440px.
 5. **Home, parte 2.** Sobre, obras entregues com filtro e como trabalhamos. A página provisória sai.
    *Conferir:* home inteira, nos dois idiomas.

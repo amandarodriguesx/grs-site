@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Imagem } from '@/components/ui/Imagem';
 import type { Foto } from '@/types/foto';
 
 type Props = {
@@ -15,11 +16,8 @@ export function ProjectCard({ name, details, photo, href }: Props) {
     const conteudo = (
         <>
             <div className="relative aspect-4/3 overflow-hidden rounded-md bg-surface-raised">
-                <img
-                    {...photo}
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
+                <Imagem
+                    foto={photo}
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <span

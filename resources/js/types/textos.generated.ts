@@ -29,8 +29,44 @@ export type Textos = {
             sem_email: string;
         };
     };
-    provisoria: {
-        titulo_linha_1: string;
-        titulo_linha_2: string;
+    home: {
+        meta: {
+            titulo: string;
+            descricao: string;
+        };
+        hero: {
+            titulo_linha_1: string;
+            titulo_linha_2: string;
+            linha_1: string;
+            linha_2: string;
+            secundario: string;
+            escolher_foto: string;
+            mostrar_foto: string;
+            fotos: {
+                quadras: {
+                    nome: string;
+                    alt: string;
+                };
+                skate: {
+                    nome: string;
+                    alt: string;
+                };
+                estruturas: {
+                    nome: string;
+                    alt: string;
+                };
+                condominios: {
+                    nome: string;
+                    alt: string;
+                };
+            };
+        };
+        servicos: {
+            rotulo: string;
+            titulo_linha_1: string;
+            titulo_linha_2: string;
+            texto: string;
+            saiba_mais: string;
+        };
     };
 };

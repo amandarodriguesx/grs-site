@@ -26,8 +26,14 @@ Marcadores entre colchetes (`[prazo]`, `[WhatsApp]`, `[Cidade]`) são dados que 
 
 ## Home (`home.php`)
 
+Título e descrição da página, nomes e `alt` das fotos são propostas, a revisar pelo cliente.
+
 | Chave | PT | EN |
 | --- | --- | --- |
+| meta.titulo | GRS Indústria Metalúrgica · Estruturas metálicas e quadras | GRS Indústria Metalúrgica · Steel structures and sports courts |
+| meta.descricao | Quadras, pistas de skate, academias de parkour, estruturas metálicas e corte a laser, do projeto à entrega, no Paraná e em São Paulo. | Sports courts, skate parks, parkour gyms, steel structures and laser cutting, from design to delivery, across Paraná and São Paulo, Brazil. |
+| hero.fotos (carrossel) | Pistas de skate · Quadras · Estruturas metálicas · Condomínios | Skate parks · Courts · Steel structures · Residential complexes |
+| hero.mostrar_foto (leitor de tela) | Mostrar foto :n: :nome | Show photo :n: :nome |
 | hero.titulo | Soluções completas / para grandes projetos | Complete solutions / for major projects |
 | hero.linha1 | Estruturas metálicas · Esportes · Lazer | Steel structures · Sports · Leisure |
 | hero.linha2 | Qualidade em cada detalhe, no Paraná e em São Paulo. | Quality in every detail, across Paraná and São Paulo. |
