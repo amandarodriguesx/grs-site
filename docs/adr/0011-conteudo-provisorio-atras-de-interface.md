@@ -9,7 +9,7 @@ A home da fase 1 mostra serviços e obras, mas o painel que os cadastra é da fa
 
 ## Decisão
 
-- O domínio declara a interface (`Catalogo\ServicoRepositorio`; na etapa 5, a das obras).
+- O domínio declara a interface (`Catalogo\ServicoRepositorio` e `Portfolio\ProjetoRepositorio`).
 - Até a fase 2, a implementação lê uma lista fixa em `app/Infrastructure/Provisorio`.
 - Casos de uso, controller e front não sabem de onde os dados vêm.
 
@@ -17,7 +17,7 @@ A home da fase 1 mostra serviços e obras, mas o painel que os cadastra é da fa
 
 - Na fase 2, muda a implementação ligada no `AppServiceProvider`, e a pasta `Provisorio` é apagada.
 - Mudar um texto de serviço até lá exige mexer no código.
-- As fotos e os ícones dos serviços ficam no front (`resources/js/sections/servicos.ts`), ligados pelo código do serviço. Na fase 2, a foto passa a vir do painel.
+- As fotos das obras e as fotos e os ícones dos serviços ficam no front (`resources/js/sections/obras.ts` e `servicos.ts`), ligados pelo código. Na fase 2, a foto passa a vir do painel.
 
 ## Alternativas consideradas
 

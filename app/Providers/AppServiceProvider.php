@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Domain\Catalogo\ServicoRepositorio;
+use App\Domain\Portfolio\ProjetoRepositorio;
+use App\Infrastructure\Provisorio\ListaFixaProjetoRepositorio;
 use App\Infrastructure\Provisorio\ListaFixaServicoRepositorio;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -19,8 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Provisório até o painel cadastrar os serviços, na fase 2 (ADR 0011).
+        // Provisórios até o painel cadastrar serviços e obras, na fase 2 (ADR 0011).
         $this->app->bind(ServicoRepositorio::class, ListaFixaServicoRepositorio::class);
+        $this->app->bind(ProjetoRepositorio::class, ListaFixaProjetoRepositorio::class);
     }
 
     /**
