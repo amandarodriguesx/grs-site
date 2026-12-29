@@ -42,4 +42,79 @@ return [
         'texto' => 'Cinco frentes de trabalho com equipe própria: projetamos, fabricamos e montamos cada estrutura sob medida.',
         'saiba_mais' => 'Saiba mais',
     ],
+    'sobre' => [
+        'rotulo' => 'Sobre a GRS',
+        'titulo_linha_1' => 'Tradição, inovação',
+        'titulo_linha_2' => 'e compromisso',
+        'texto' => 'A GRS Indústria Metalúrgica fabrica e monta estruturas metálicas e desenvolve equipamentos esportivos e de lazer, unindo engenharia e bem-estar.',
+        'pilares' => [
+            'qualidade' => [
+                'titulo' => 'Qualidade',
+                'texto' => 'em cada detalhe',
+            ],
+            'tecnologia' => [
+                'titulo' => 'Tecnologia',
+                'texto' => 'corte a laser e dobra de precisão',
+            ],
+            'parceria' => [
+                'titulo' => 'Parceria',
+                'texto' => 'de longo prazo',
+            ],
+        ],
+        'frase_linha_1' => 'Transformando',
+        'frase_linha_2' => 'espaços em',
+        'frase_linha_3' => 'experiências',
+        'alt_foto' => 'Skatista em silhueta saltando sobre rampa de estrutura metálica à noite',
+    ],
+    'obras' => [
+        'titulo_linha_1' => 'Obras',
+        'titulo_linha_2' => 'entregues',
+        'filtrar' => 'Filtrar por serviço',
+        'filtro_todas' => 'Todas',
+        'sem_nome' => '[Nome da obra]',
+        'sem_cidade' => '[Cidade]',
+        'sem_ano' => '[Ano]',
+        'categorias' => [
+            'quadras' => [
+                'filtro' => 'Quadras',
+                'ficha' => 'Quadra',
+            ],
+            'skate' => [
+                'filtro' => 'Skate',
+                'ficha' => 'Skate',
+            ],
+            'parkour' => [
+                'filtro' => 'Parkour',
+                'ficha' => 'Parkour',
+            ],
+            'estruturas' => [
+                'filtro' => 'Estruturas',
+                'ficha' => 'Estrutura',
+            ],
+            'laser' => [
+                'filtro' => 'Laser',
+                'ficha' => 'Laser',
+            ],
+        ],
+    ],
+    'processo' => [
+        'titulo_linha_1' => 'Como',
+        'titulo_linha_2' => 'trabalhamos',
+        'passo_1' => [
+            'titulo' => 'Contato',
+            'texto' => 'Você conta o que precisa pelo formulário ou pelo WhatsApp, com fotos e medidas se tiver.',
+        ],
+        'passo_2' => [
+            'titulo' => 'Projeto e orçamento',
+            'texto' => 'Visitamos a obra quando é preciso e enviamos o projeto com o orçamento detalhado.',
+        ],
+        'passo_3' => [
+            'titulo' => 'Fabricação',
+            'texto' => 'As peças são cortadas, dobradas e soldadas sob medida para a sua obra.',
+        ],
+        'passo_4' => [
+            'titulo' => 'Montagem e entrega',
+            'texto' => 'Nossa equipe monta no local e entrega a obra pronta para uso.',
+        ],
+    ],
 ];

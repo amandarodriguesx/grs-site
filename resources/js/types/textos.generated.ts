@@ -68,5 +68,80 @@ export type Textos = {
             texto: string;
             saiba_mais: string;
         };
+        sobre: {
+            rotulo: string;
+            titulo_linha_1: string;
+            titulo_linha_2: string;
+            texto: string;
+            pilares: {
+                qualidade: {
+                    titulo: string;
+                    texto: string;
+                };
+                tecnologia: {
+                    titulo: string;
+                    texto: string;
+                };
+                parceria: {
+                    titulo: string;
+                    texto: string;
+                };
+            };
+            frase_linha_1: string;
+            frase_linha_2: string;
+            frase_linha_3: string;
+            alt_foto: string;
+        };
+        obras: {
+            titulo_linha_1: string;
+            titulo_linha_2: string;
+            filtrar: string;
+            filtro_todas: string;
+            sem_nome: string;
+            sem_cidade: string;
+            sem_ano: string;
+            categorias: {
+                quadras: {
+                    filtro: string;
+                    ficha: string;
+                };
+                skate: {
+                    filtro: string;
+                    ficha: string;
+                };
+                parkour: {
+                    filtro: string;
+                    ficha: string;
+                };
+                estruturas: {
+                    filtro: string;
+                    ficha: string;
+                };
+                laser: {
+                    filtro: string;
+                    ficha: string;
+                };
+            };
+        };
+        processo: {
+            titulo_linha_1: string;
+            titulo_linha_2: string;
+            passo_1: {
+                titulo: string;
+                texto: string;
+            };
+            passo_2: {
+                titulo: string;
+                texto: string;
+            };
+            passo_3: {
+                titulo: string;
+                texto: string;
+            };
+            passo_4: {
+                titulo: string;
+                texto: string;
+            };
+        };
     };
 };

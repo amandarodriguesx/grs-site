@@ -126,7 +126,7 @@ Exemplos de texto:
   - A primeira foto carrega com `fetchpriority="high"`; as outras só depois do evento `load`. O carrossel nunca atrasa o título nem o botão de orçamento.
   - Um componente só (`HeroCarousel` em `components/ui` ou `sections/Hero`) que recebe a lista de fotos: com 1 foto vira imagem fixa.
 - **WhatsApp flutuante:** círculo de 56px em `accent` com ícone em `on-accent`, sempre no canto inferior direito, a `clamp(16px, 2.5vw, 40px)` da borda e acima da área segura do celular. Sombra escura mais um anel de 4px de `accent` a 18%. Tem `aria-label="Falar no WhatsApp"`. Não cobre texto nem botões: em telas estreitas, a seção final ganha espaço embaixo.
-- **Obras entregues:** filtros em botões pequenos (o ativo em `accent` cheio), cards 4:3 com ficha `// Categoria · Cidade · Ano` e nome abaixo da foto.
+- **Obras entregues:** filtros em botões pequenos (o ativo em `accent` cheio), só das categorias que têm obra, para nenhum filtro dar em tela vazia; cards 4:3 com ficha `// Categoria · Cidade · Ano` e nome abaixo da foto.
 - **Como trabalhamos:** 4 passos com número grande em Saira itálico `accent`, linha de 2px no topo de cada passo (a do primeiro em `accent`).
 - **Convite final:** faixa em `surface` entre duas linhas de luz, título em 2 linhas e os botões "Solicitar orçamento" e "Falar no WhatsApp".
 
@@ -141,7 +141,7 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | `ink`, `ink-muted`, `steel` | `text-ink`, `text-ink-muted`, `text-steel` |
 | `accent`, `accent-strong`, `on-accent` | `bg-accent`, `hover:bg-accent-strong`, `text-on-accent`, `border-accent` |
 | `line`, `line-strong`, `danger` | `border-line`, `border-line-strong`, `text-danger` |
-| Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `title`, `body`, `body-sm`, `label` |
+| Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `step-number` (só os passos de Como trabalhamos), `title`, `body`, `body-sm`, `label` |
 | Famílias | `font-display`, `font-sans`, `font-mono` |
 | Cantos | `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-pill` |
 | Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-glow-soft` (orçamento no topo e faixa do convite final), `shadow-fab` (só o WhatsApp flutuante) |

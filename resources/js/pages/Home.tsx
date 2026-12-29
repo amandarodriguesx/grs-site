@@ -1,11 +1,17 @@
 import { useT } from '@/i18n/useT';
 import { Metadados } from '@/layouts/Metadados';
 import { SiteLayout } from '@/layouts/SiteLayout';
+import { ComoTrabalhamos } from '@/sections/ComoTrabalhamos';
 import { Hero } from '@/sections/Hero';
+import { ObrasEntregues } from '@/sections/ObrasEntregues';
 import { ServicosGrid } from '@/sections/ServicosGrid';
+import { Sobre } from '@/sections/Sobre';
+import type { Projeto } from '@/types/projeto';
 import type { Servico } from '@/types/servico';
 
-export default function Home({ servicos }: { servicos: Servico[] }) {
+type Props = { servicos: Servico[]; projetos: Projeto[] };
+
+export default function Home({ servicos, projetos }: Props) {
     const t = useT();
 
     return (
@@ -13,14 +19,9 @@ export default function Home({ servicos }: { servicos: Servico[] }) {
             <Metadados title={t('home.meta.titulo')} description={t('home.meta.descricao')} />
             <Hero />
             <ServicosGrid servicos={servicos} />
-            {/* Lugar das seções da etapa 5, para os links do menu já terem destino. */}
-            {(['empresa', 'projetos'] as const).map((secao) => (
-                <section key={secao} id={secao === 'empresa' ? 'sobre' : secao} className="border-t border-line">
-                    <div className="mx-auto min-h-96 max-w-site px-4 py-24 lg:px-12">
-                        <h2 className="display-lg">{t(`layout.nav.${secao}`)}</h2>
-                    </div>
-                </section>
-            ))}
+            <Sobre />
+            <ObrasEntregues projetos={projetos} />
+            <ComoTrabalhamos />
         </SiteLayout>
     );
 }

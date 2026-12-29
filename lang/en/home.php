@@ -42,4 +42,79 @@ return [
         'texto' => 'Five lines of work with our own team: we design, fabricate and install every structure to measure.',
         'saiba_mais' => 'Learn more',
     ],
+    'sobre' => [
+        'rotulo' => 'About GRS',
+        'titulo_linha_1' => 'Tradition, innovation',
+        'titulo_linha_2' => 'and commitment',
+        'texto' => 'GRS Indústria Metalúrgica fabricates and installs steel structures and builds sports and leisure equipment, bringing engineering and well-being together.',
+        'pilares' => [
+            'qualidade' => [
+                'titulo' => 'Quality',
+                'texto' => 'in every detail',
+            ],
+            'tecnologia' => [
+                'titulo' => 'Technology',
+                'texto' => 'precision laser cutting and bending',
+            ],
+            'parceria' => [
+                'titulo' => 'Partnership',
+                'texto' => 'for the long term',
+            ],
+        ],
+        'frase_linha_1' => 'Turning',
+        'frase_linha_2' => 'spaces into',
+        'frase_linha_3' => 'experiences',
+        'alt_foto' => 'Silhouetted skateboarder jumping over a steel-framed ramp at night',
+    ],
+    'obras' => [
+        'titulo_linha_1' => 'Delivered',
+        'titulo_linha_2' => 'projects',
+        'filtrar' => 'Filter by service',
+        'filtro_todas' => 'All',
+        'sem_nome' => '[Project name]',
+        'sem_cidade' => '[City]',
+        'sem_ano' => '[Year]',
+        'categorias' => [
+            'quadras' => [
+                'filtro' => 'Courts',
+                'ficha' => 'Court',
+            ],
+            'skate' => [
+                'filtro' => 'Skate',
+                'ficha' => 'Skate',
+            ],
+            'parkour' => [
+                'filtro' => 'Parkour',
+                'ficha' => 'Parkour',
+            ],
+            'estruturas' => [
+                'filtro' => 'Structures',
+                'ficha' => 'Structure',
+            ],
+            'laser' => [
+                'filtro' => 'Laser',
+                'ficha' => 'Laser',
+            ],
+        ],
+    ],
+    'processo' => [
+        'titulo_linha_1' => 'How',
+        'titulo_linha_2' => 'we work',
+        'passo_1' => [
+            'titulo' => 'Contact',
+            'texto' => 'Tell us what you need through the form or WhatsApp, with photos and measurements if you have them.',
+        ],
+        'passo_2' => [
+            'titulo' => 'Design and quote',
+            'texto' => 'We visit the site when needed and send the design with a detailed quote.',
+        ],
+        'passo_3' => [
+            'titulo' => 'Fabrication',
+            'texto' => 'Parts are cut, bent and welded to measure for your project.',
+        ],
+        'passo_4' => [
+            'titulo' => 'Installation and handover',
+            'texto' => 'Our team installs on site and hands over a project ready to use.',
+        ],
+    ],
 ];
