@@ -43,6 +43,7 @@ const passar = (segundos: number) => act(() => vi.advanceTimersByTime(segundos *
 /** Só a foto da vez é lida pelo leitor de tela. */
 const naTela = () => screen.getByRole('img').getAttribute('alt');
 const secao = () => screen.getByRole('link').closest('section') as HTMLElement;
+const indicadores = () => screen.getByRole('group');
 
 test('troca de foto a cada 4 segundos e volta à primeira', () => {
     abrir();
@@ -67,20 +68,38 @@ test('escolher uma foto mostra a foto e para a troca automática', () => {
     expect(naTela()).toBe('Foto de Estruturas');
 });
 
-test('pausa com o mouse em cima e continua quando ele sai', () => {
+test('o mouse parado sobre a foto não interrompe a troca', () => {
     abrir();
     fireEvent.pointerEnter(secao(), { pointerType: 'mouse' });
+    passar(4);
+
+    expect(naTela()).toBe('Foto de Skate');
+});
+
+test('a foto anterior continua inteira embaixo da nova', () => {
+    abrir();
+    passar(4);
+    const camadas = [...document.querySelectorAll('img')].map((imagem) => imagem.closest('div')?.className ?? '');
+
+    expect(camadas[0]).not.toContain('opacity-0');
+    expect(camadas[1]).toContain('animate-surgir');
+    expect(camadas[2]).toContain('opacity-0');
+});
+
+test('pausa com o mouse nos indicadores e continua quando ele sai', () => {
+    abrir();
+    fireEvent.pointerEnter(indicadores(), { pointerType: 'mouse' });
     passar(20);
     expect(naTela()).toBe('Foto de Quadras');
 
-    fireEvent.pointerLeave(secao(), { pointerType: 'mouse' });
+    fireEvent.pointerLeave(indicadores(), { pointerType: 'mouse' });
     passar(7);
     expect(naTela()).toBe('Foto de Skate');
 });
 
 test('um toque na tela não deixa o carrossel preso', () => {
     abrir();
-    fireEvent.pointerEnter(secao(), { pointerType: 'touch' });
+    fireEvent.pointerEnter(indicadores(), { pointerType: 'touch' });
     passar(7);
 
     expect(naTela()).toBe('Foto de Skate');

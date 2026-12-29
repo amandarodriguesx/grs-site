@@ -3,6 +3,17 @@
 
 @source '../views';
 
+@theme {
+    /* A foto nova do carrossel do hero cobre a anterior, que continua inteira por baixo. */
+    --animate-surgir: surgir 1s ease-in-out both;
+
+    @keyframes surgir {
+        from {
+            opacity: 0;
+        }
+    }
+}
+
 @layer base {
     html {
         @apply bg-bg;
