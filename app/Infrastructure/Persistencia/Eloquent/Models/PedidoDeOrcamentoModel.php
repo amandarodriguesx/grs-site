@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property PrazoDesejado|null $prazo
  * @property string|null $medidas
  * @property string|null $descricao
+ * @property array<string, string|int|list<string>> $especificacoes
  * @property string $nome
  * @property string $whatsapp
  * @property string|null $email
@@ -42,6 +43,7 @@ final class PedidoDeOrcamentoModel extends Model
             'prazo' => PrazoDesejado::class,
             'idioma' => Idioma::class,
             'status' => StatusDoPedido::class,
+            'especificacoes' => 'array',
             'fotos' => 'array',
             'recebido_em' => 'immutable_datetime',
         ];

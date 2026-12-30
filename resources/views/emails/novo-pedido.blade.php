@@ -5,6 +5,14 @@
 **{{ __("emails.novo_pedido.campos.{$campo}") }}:** {{ $valor }}<br>
 @endforeach
 
+@if ($especificacoes !== [])
+**{{ __('emails.novo_pedido.especificacoes') }}**
+
+@foreach ($especificacoes as $pergunta => $resposta)
+**{{ $pergunta }}:** {{ $resposta }}<br>
+@endforeach
+
+@endif
 @if ($descricao !== [])
 **{{ __('emails.novo_pedido.campos.descricao') }}:**
 

@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->map(ErroDeDominio::class, ErroNoFormulario::de(...));
         // Com erro no formulário, o React já tem o que foi digitado: não guarda dado pessoal na sessão.
-        $exceptions->dontFlash(['nome', 'whatsapp', 'email', 'cidade', 'medidas', 'descricao', 'captcha']);
+        $exceptions->dontFlash(['nome', 'whatsapp', 'email', 'cidade', 'medidas', 'descricao', 'especificacoes', 'captcha']);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

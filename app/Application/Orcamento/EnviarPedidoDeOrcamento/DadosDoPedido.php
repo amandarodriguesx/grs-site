@@ -11,7 +11,10 @@ use DateTimeImmutable;
 /** O que veio do formulário, ainda como texto. Quem valida é o domínio. */
 final readonly class DadosDoPedido
 {
-    /** @param list<string> $fotos caminhos temporários dos arquivos recebidos */
+    /**
+     * @param  list<string>  $fotos  caminhos temporários dos arquivos recebidos
+     * @param  array<array-key, mixed>  $especificacoes  respostas às perguntas do serviço, pelo código
+     */
     public function __construct(
         public string $servico,
         public string $nome,
@@ -27,5 +30,6 @@ final readonly class DadosDoPedido
         public array $fotos = [],
         public ?string $tokenDoCaptcha = null,
         public ?string $ip = null,
+        public array $especificacoes = [],
     ) {}
 }

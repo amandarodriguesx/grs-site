@@ -71,3 +71,20 @@ test('na fila vai só o código do pedido, nunca os dados da pessoa', function (
         return true;
     });
 });
+
+test('o e-mail mostra as especificações em português, e só as respondidas', function (): void {
+    $email = emailDoPedido(['servico' => 'skate', 'especificacoes' => [
+        'quantidade' => '2',
+        'itens_da_pista' => ['half-pipe', 'rampas'],
+        'pintura' => 'com-detalhes',
+        'detalhes_da_pintura' => '[Logo](https://malicioso.example) na rampa',
+    ]], '/en/quote');
+
+    $email->assertSeeInOrderInHtml(['Especificações', 'Quantas no mesmo local', '2', 'O que a pista deve ter', 'Half-pipe, Rampas', 'Com desenho, logo ou detalhes', 'Detalhes da pintura', 'na rampa']);
+    $email->assertDontSeeInHtml('Superfície da pista');
+    $email->assertDontSeeInHtml('href="https://malicioso.example', false);
+});
+
+test('sem especificações, o título delas não aparece', function (): void {
+    emailDoPedido()->assertDontSeeInHtml('Especificações');
+});

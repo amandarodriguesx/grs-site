@@ -24,6 +24,7 @@ final class EloquentPedidoDeOrcamentoRepositorio implements PedidoDeOrcamentoRep
             'prazo' => $pedido->detalhes->prazo,
             'medidas' => $pedido->detalhes->medidas,
             'descricao' => $pedido->detalhes->descricao,
+            'especificacoes' => $pedido->detalhes->especificacoes->respostas,
             'nome' => $pedido->contato->nome->completo,
             'whatsapp' => $pedido->contato->whatsapp->numero,
             'email' => $pedido->contato->email?->endereco,

@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('prazo', 20)->nullable();
             $table->string('medidas', 100)->nullable();
             $table->text('descricao')->nullable();
+            // Respostas às perguntas do serviço, pelo código (ADR 0014).
+            $table->json('especificacoes');
             $table->string('nome', 100);
             $table->string('whatsapp', 15);
             $table->string('email')->nullable();

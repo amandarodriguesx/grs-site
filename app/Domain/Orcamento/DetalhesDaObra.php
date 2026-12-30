@@ -18,12 +18,16 @@ final readonly class DetalhesDaObra
 
     public ?string $descricao;
 
+    public Especificacoes $especificacoes;
+
     public function __construct(
         public ?Cidade $cidade = null,
         public ?PrazoDesejado $prazo = null,
         string $medidas = '',
         string $descricao = '',
+        ?Especificacoes $especificacoes = null,
     ) {
+        $this->especificacoes = $especificacoes ?? Especificacoes::nenhuma();
         $this->medidas = self::opcional('medidas', Texto::emUmaLinha($medidas), self::LIMITE_DAS_MEDIDAS);
         $this->descricao = self::opcional('descricao', trim($descricao), self::LIMITE_DA_DESCRICAO);
     }

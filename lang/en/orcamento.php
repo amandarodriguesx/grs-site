@@ -10,6 +10,7 @@ return [
         'prazo' => 'Choose one of the options in the list.',
         'medidas' => 'Enter the measurements in up to 100 characters.',
         'descricao' => 'Use up to 2,000 characters.',
+        'especificacao' => 'Check this answer or leave it blank.',
         'fotos' => 'Upload at most 5 photos.',
         'foto' => 'Upload only JPG, PNG or WebP photos, up to 8 MB each.',
         'nome' => 'Please enter your name.',

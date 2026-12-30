@@ -8,13 +8,17 @@ use App\Application\Orcamento\EnviarPedidoDeOrcamento\DadosDoPedido;
 use App\Domain\Compartilhado\Idioma;
 use App\Domain\Orcamento\Cidade;
 use App\Domain\Orcamento\DetalhesDaObra;
+use App\Domain\Orcamento\EspecificacaoInvalida;
+use App\Domain\Orcamento\Especificacoes;
 use App\Domain\Orcamento\Nome;
 use App\Domain\Orcamento\PedidoDeOrcamento;
 use App\Domain\Orcamento\PrazoDesejado;
 use App\Http\Rules\WhatsAppValido;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 final class EnviarPedidoDeOrcamentoRequest extends FormRequest
 {
@@ -29,6 +33,8 @@ final class EnviarPedidoDeOrcamentoRequest extends FormRequest
             'prazo' => ['nullable', Rule::enum(PrazoDesejado::class)],
             'medidas' => ['nullable', 'string', 'max:'.DetalhesDaObra::LIMITE_DAS_MEDIDAS],
             'descricao' => ['nullable', 'string', 'max:'.DetalhesDaObra::LIMITE_DA_DESCRICAO],
+            // Cada resposta é conferida pelo domínio, em after().
+            'especificacoes' => ['nullable', 'array', 'max:50'],
             'fotos' => ['nullable', 'array', 'max:'.PedidoDeOrcamento::MAXIMO_DE_FOTOS],
             // mimetypes olha o conteúdo do arquivo, não a extensão.
             'fotos.*' => ['file', 'mimetypes:image/jpeg,image/png,image/webp', 'max:'.self::TAMANHO_DA_FOTO_EM_KB],
@@ -51,6 +57,7 @@ final class EnviarPedidoDeOrcamentoRequest extends FormRequest
             'prazo.*' => $erro('prazo'),
             'medidas.*' => $erro('medidas'),
             'descricao.*' => $erro('descricao'),
+            'especificacoes.*' => $erro('especificacao'),
             'fotos.array' => $erro('foto'),
             'fotos.max' => $erro('fotos'),
             'fotos.*.*' => $erro('foto'),
@@ -61,6 +68,25 @@ final class EnviarPedidoDeOrcamentoRequest extends FormRequest
             'consentimento.*' => $erro('consentimento'),
             'captcha.*' => $erro('captcha'),
         ];
+    }
+
+    /** @return list<Closure(Validator): void> */
+    public function after(): array
+    {
+        return [function (Validator $validador): void {
+            $servico = $this->input('servico');
+            $respostas = $this->input('especificacoes');
+
+            if (! is_string($servico) || ! is_array($respostas)) {
+                return;
+            }
+
+            try {
+                Especificacoes::para($servico, $respostas);
+            } catch (EspecificacaoInvalida $erro) {
+                $validador->errors()->add("especificacoes.{$erro->pergunta}", (string) __('orcamento.erros.especificacao'));
+            }
+        }];
     }
 
     public function paraDados(): DadosDoPedido
@@ -80,6 +106,7 @@ final class EnviarPedidoDeOrcamentoRequest extends FormRequest
             fotos: $this->arquivosDasFotos(),
             tokenDoCaptcha: $this->string('captcha')->value(),
             ip: $this->ip(),
+            especificacoes: $this->array('especificacoes'),
         );
     }
 

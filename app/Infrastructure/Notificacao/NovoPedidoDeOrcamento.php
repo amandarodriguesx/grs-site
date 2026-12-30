@@ -6,6 +6,7 @@ namespace App\Infrastructure\Notificacao;
 
 use App\Domain\Catalogo\ServicoRepositorio;
 use App\Domain\Compartilhado\Idioma;
+use App\Domain\Orcamento\PerguntasDoServico;
 use App\Domain\Orcamento\Telefone;
 use App\Infrastructure\Armazenamento\DiscoPrivadoArmazenamentoDeFotos;
 use App\Infrastructure\Persistencia\Eloquent\Models\PedidoDeOrcamentoModel;
@@ -62,6 +63,7 @@ final class NovoPedidoDeOrcamento extends Mailable implements ShouldQueue
                 'idioma' => __("emails.novo_pedido.idiomas.{$pedido->idioma->value}"),
                 'recebido_em' => $pedido->recebido_em->format('d/m/Y H:i'),
             ]),
+            'especificacoes' => $this->especificacoes(),
             'descricao' => array_map(trim(...), preg_split('/\R/u', $pedido->descricao ?? '', -1, PREG_SPLIT_NO_EMPTY) ?: []),
             'totalDeFotos' => count($pedido->fotos),
             'linkDoWhatsApp' => "https://wa.me/{$pedido->whatsapp}",
@@ -78,6 +80,31 @@ final class NovoPedidoDeOrcamento extends Mailable implements ShouldQueue
             $this->pedido->fotos,
             array_keys($this->pedido->fotos),
         );
+    }
+
+    /** @return array<string, string> pergunta e resposta, em português */
+    private function especificacoes(): array
+    {
+        $linhas = [];
+
+        // Na ordem do formulário: o banco não garante a ordem das chaves de um JSON.
+        foreach (PerguntasDoServico::de($this->pedido->servico) as $pergunta) {
+            $resposta = $this->pedido->especificacoes[$pergunta->codigo] ?? null;
+
+            if ($resposta === null) {
+                continue;
+            }
+
+            $textos = array_map(
+                fn (string|int $valor): string => $pergunta->opcoes === []
+                    ? (string) $valor
+                    : (string) __("especificacoes.opcoes.{$pergunta->codigo}.{$valor}"),
+                is_array($resposta) ? $resposta : [$resposta],
+            );
+            $linhas[(string) __("especificacoes.perguntas.{$pergunta->codigo}")] = implode(', ', $textos);
+        }
+
+        return $linhas;
     }
 
     private function servico(): string

@@ -12,6 +12,7 @@ use App\Domain\Compartilhado\Email;
 use App\Domain\Orcamento\Cidade;
 use App\Domain\Orcamento\Contato;
 use App\Domain\Orcamento\DetalhesDaObra;
+use App\Domain\Orcamento\Especificacoes;
 use App\Domain\Orcamento\Nome;
 use App\Domain\Orcamento\PedidoDeOrcamento;
 use App\Domain\Orcamento\PedidoDeOrcamentoRepositorio;
@@ -43,14 +44,17 @@ final readonly class EnviarPedidoDeOrcamento
 
     private function montar(DadosDoPedido $dados): PedidoDeOrcamento
     {
+        $servico = $this->servicos->porCodigo($dados->servico) ?? throw new ServicoDesconhecido;
+
         return PedidoDeOrcamento::novo(
             id: $this->pedidos->proximoId(),
-            servico: $this->servicos->porCodigo($dados->servico) ?? throw new ServicoDesconhecido,
+            servico: $servico,
             detalhes: new DetalhesDaObra(
                 cidade: trim($dados->cidade) === '' ? null : new Cidade($dados->cidade),
                 prazo: $dados->prazo,
                 medidas: $dados->medidas,
                 descricao: $dados->descricao,
+                especificacoes: Especificacoes::para($servico->codigo, $dados->especificacoes),
             ),
             contato: new Contato(
                 nome: new Nome($dados->nome),

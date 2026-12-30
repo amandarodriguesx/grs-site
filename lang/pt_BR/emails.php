@@ -7,6 +7,7 @@ return [
     'novo_pedido' => [
         'assunto' => 'Pedido de orçamento: :servico · :nome',
         'titulo' => 'Novo pedido de orçamento',
+        'especificacoes' => 'Especificações',
         'campos' => [
             'servico' => 'Serviço',
             'cidade' => 'Cidade',

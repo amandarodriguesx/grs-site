@@ -138,3 +138,22 @@ test('se a fila falha, o pedido continua gravado e o visitante não vê erro', f
 
     expect(PedidoDeOrcamentoModel::query()->count())->toBe(1);
 });
+
+test('as respostas às perguntas do serviço são gravadas', function (): void {
+    post('/orcamento', formularioDeOrcamento(['servico' => 'skate', 'especificacoes' => [
+        'quantidade' => '2',
+        'itens_da_pista' => ['rampas', 'half-pipe'],
+        'superficie' => '',
+        'material' => 'inox',
+    ]]))->assertSessionHasNoErrors();
+
+    expect(PedidoDeOrcamentoModel::query()->sole()->especificacoes)
+        ->toEqual(['quantidade' => 2, 'itens_da_pista' => ['half-pipe', 'rampas']]);
+});
+
+test('uma resposta que não existe na lista volta com o erro na pergunta certa', function (): void {
+    from('/orcamento')->post('/orcamento', formularioDeOrcamento(['especificacoes' => ['pintura' => 'dourada']]))
+        ->assertSessionHasErrors(['especificacoes.pintura' => 'Confira esta resposta ou deixe em branco.']);
+
+    expect(PedidoDeOrcamentoModel::query()->count())->toBe(0);
+});

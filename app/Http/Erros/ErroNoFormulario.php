@@ -9,6 +9,7 @@ use App\Domain\Compartilhado\EmailInvalido;
 use App\Domain\Compartilhado\ErroDeDominio;
 use App\Domain\Orcamento\CidadeInvalida;
 use App\Domain\Orcamento\ConsentimentoAusente;
+use App\Domain\Orcamento\EspecificacaoInvalida;
 use App\Domain\Orcamento\FotoInvalida;
 use App\Domain\Orcamento\MuitasFotos;
 use App\Domain\Orcamento\NomeInvalido;
@@ -28,6 +29,7 @@ final class ErroNoFormulario
             $erro instanceof ServicoDesconhecido => ['servico', 'servico'],
             $erro instanceof CidadeInvalida => ['cidade', 'cidade'],
             $erro instanceof TextoLongoDemais => [$erro->campo, $erro->campo],
+            $erro instanceof EspecificacaoInvalida => ["especificacoes.{$erro->pergunta}", 'especificacao'],
             $erro instanceof MuitasFotos => ['fotos', 'fotos'],
             $erro instanceof FotoInvalida => ['fotos', 'foto'],
             $erro instanceof NomeInvalido => ['nome', 'nome'],

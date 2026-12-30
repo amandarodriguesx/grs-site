@@ -10,6 +10,7 @@ return [
         'prazo' => 'Escolha um dos prazos da lista.',
         'medidas' => 'Escreva as medidas em até 100 letras.',
         'descricao' => 'Escreva em até 2.000 letras.',
+        'especificacao' => 'Confira esta resposta ou deixe em branco.',
         'fotos' => 'Envie no máximo 5 fotos.',
         'foto' => 'Envie só fotos JPG, PNG ou WebP, de até 8 MB cada.',
         'nome' => 'Informe seu nome.',
