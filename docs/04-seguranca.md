@@ -7,11 +7,12 @@ O site guarda dados pessoais (nome, WhatsApp, e-mail, fotos do local) e tem um p
 | Ameaça | Proteção | Onde |
 | --- | --- | --- |
 | Robô enviando pedidos | Cloudflare Turnstile invisível, verificado no servidor antes de qualquer gravação | porta `VerificadorDeCaptcha`, `TurnstileVerificadorDeCaptcha` |
-| Excesso de envios | Rate limit: 5 pedidos por hora por IP e 3 por hora por telefone | `RateLimiter::for('orcamento')` no `AppServiceProvider`, middleware `throttle:orcamento` |
+| Excesso de envios | Rate limit: 5 pedidos por hora por IP e 3 por hora por telefone. Erro de preenchimento não conta | `LimiteDeEnvios`, middleware `throttle:orcamento`; números em `config/grs.php` |
 | Dados inválidos | Validação no servidor com FormRequest; a validação do React é só conforto | `EnviarPedidoDeOrcamentoRequest` |
-| Arquivo malicioso | Só JPG, PNG e WebP, checados pelo conteúdo (não pela extensão); até 5 fotos de 8 MB; nome trocado por UUID; imagem regravada para remover metadados | `ArmazenamentoDeFotos` |
+| Arquivo malicioso | Só JPG, PNG e WebP, checados pelo conteúdo (não pela extensão); até 5 fotos de 8 MB; até 50 megapixels; nome trocado por UUID; imagem regravada para remover metadados (ADR 0013) | `RegravadorDeFoto` |
 | Foto exposta na internet | Disco privado (`storage/app/private/pedidos`), fora de `public/`. O painel mostra por URL assinada e temporária | `DiscoPrivadoArmazenamentoDeFotos` |
-| Injeção no e-mail | E-mail para a GRS em Markdown do Laravel, que escapa tudo; nunca HTML montado com texto do visitante | `EmailNotificadorDePedido` |
+| Injeção no e-mail | E-mail para a GRS em Markdown do Laravel, que escapa tudo; nunca HTML montado com texto do visitante. `Markdown::withSecuredEncoding()` impede que o texto vire link | `NovoPedidoDeOrcamento` |
+| Dado pessoal na fila, no log ou na sessão | Na fila vai só o código do pedido; os erros não repetem o que foi digitado; erro de formulário não guarda os campos na sessão | `NovoPedidoDeOrcamento`, `bootstrap/app.php` |
 | CSRF | Token CSRF do Laravel em todo POST (Inertia já envia) | padrão do framework |
 
 ## Painel (`/admin`)

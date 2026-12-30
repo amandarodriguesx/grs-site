@@ -37,7 +37,7 @@ A ordem muda um pouco em relação ao roadmap: os idiomas vêm antes do layout, 
    *Conferir:* só testes; não há tela.
 7. **Enviar o pedido.** Caso de uso `EnviarPedidoDeOrcamento`, tabela de pedidos, Turnstile, e-mail pela fila, fotos em disco privado e limite de envios.
    *Conferir:* um pedido de teste chegando no Mailpit.
-8. **Página de orçamento.** Os 3 passos, `?servico=quadras`, erros em texto e a confirmação com o link do WhatsApp e o resumo pronto.
+8. **Página de orçamento.** Os 3 passos, as perguntas de cada serviço no passo 2 (recolhidas em "Quero detalhar mais (opcional)", ADR 0014), `?servico=quadras`, erros em texto e a confirmação com o link do WhatsApp e o resumo pronto.
    *Conferir:* pedido completo pelo celular, com foto, nos dois idiomas.
 9. **Privacidade e eventos.** `/privacidade` e `/en/privacy` com texto provisório marcado para revisão, e `lib/analytics.ts` com os três eventos, sem fornecedor.
    *Conferir:* link do rodapé e do consentimento.

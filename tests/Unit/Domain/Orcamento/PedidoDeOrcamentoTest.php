@@ -11,6 +11,7 @@ use App\Domain\Orcamento\Cidade;
 use App\Domain\Orcamento\ConsentimentoAusente;
 use App\Domain\Orcamento\Contato;
 use App\Domain\Orcamento\DetalhesDaObra;
+use App\Domain\Orcamento\MuitasFotos;
 use App\Domain\Orcamento\Nome;
 use App\Domain\Orcamento\PedidoDeOrcamento;
 use App\Domain\Orcamento\PrazoDesejado;
@@ -78,4 +79,11 @@ test('o erro é do domínio e não repete o dado digitado, que poderia parar no 
         expect($erro)->toBeInstanceOf(ErroDeDominio::class)
             ->and($erro->getMessage())->not->toContain('numero-secreto');
     });
+});
+
+test('o pedido aceita até cinco fotos', function (): void {
+    $cinco = array_fill(0, PedidoDeOrcamento::MAXIMO_DE_FOTOS, 'foto.jpg');
+
+    expect(pedidoDeTeste()->comFotos($cinco)->fotos)->toBe($cinco)
+        ->and(fn (): PedidoDeOrcamento => pedidoDeTeste()->comFotos([...$cinco, 'foto.jpg']))->toThrow(MuitasFotos::class);
 });

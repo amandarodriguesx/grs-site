@@ -49,6 +49,15 @@ return [
             'report' => false,
         ],
 
+        // Fotos dos pedidos de orçamento: fora de public/ e sem endereço público (docs/04-seguranca.md).
+        'pedidos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/pedidos'),
+            'serve' => false,
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

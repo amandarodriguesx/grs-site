@@ -16,4 +16,24 @@ return [
         'whatsapp' => env('GRS_WHATSAPP') ?: null,
         'email' => env('GRS_EMAIL_CONTATO') ?: null,
     ],
+
+    /*
+     * Pedidos de orçamento (docs/04-seguranca.md). No ambiente local, sem GRS_EMAIL_PEDIDOS, o aviso vai para um
+     * endereço fictício e aparece no Mailpit.
+     */
+    'pedidos' => [
+        'email' => env('GRS_EMAIL_PEDIDOS') ?: (env('APP_ENV') === 'local' ? 'pedidos@example.test' : null),
+        'limite_por_hora' => [
+            'ip' => 5,
+            'telefone' => 3,
+        ],
+    ],
+
+    /*
+     * Cloudflare Turnstile. Sem a chave, o captcha é dispensado só no ambiente local e nos testes; em produção, o
+     * envio é recusado.
+     */
+    'captcha' => [
+        'chave_secreta' => env('TURNSTILE_SECRET_KEY') ?: null,
+    ],
 ];

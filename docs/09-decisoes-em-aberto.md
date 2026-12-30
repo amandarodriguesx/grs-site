@@ -22,6 +22,8 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 - [ ] **Hero: carrossel ou cena 3D** (fase 3). O carrossel de fotos, aprovado em dezembro de 2026, ocupa o lugar onde a fase 3 previa a estrutura 3D que se monta com a rolagem. Decidir se a cena substitui o carrossel, vira um dos quadros ou vai para outra seção.
 - [ ] **Fotos oficiais do carrossel**: quatro, na horizontal e com pelo menos 2400px de largura. As atuais têm 2688px, mas foram geradas por IA (Gemini, 27/12/2026) e servem só de ilustração.
 
+- [ ] **Perguntas de cada serviço no orçamento** (`PerguntasDoServico`): as opções são propostas. A GRS precisa confirmar se oferece todas, principalmente alumínio, piso de proteção, mezanino e venda só do material.
+
 ## Técnico (decidir na fase indicada, com ADR)
 
 - [ ] Pacote de campos traduzíveis para o painel (fase 2).

@@ -103,3 +103,7 @@ Fotos: `resources/images/servicos/{quadra,skate,parkour,estrutura,laser}.jpg` (i
 | voltar_site | Voltar ao site | Back to the site |
 | voltar | Voltar | Back |
 | continuar / enviar | Continuar / Enviar pedido | Continue / Send request |
+
+## Perguntas por serviço (`especificacoes.php`)
+
+Pedidas em 29/12/2026, depois do mockup. Todas opcionais, no passo 2, recolhidas em "Quero detalhar mais (opcional)" / "Add more details (optional)". Os textos nas duas línguas são propostas e ficam em `lang/{pt_BR,en}/especificacoes.php`; quais perguntas cada serviço tem fica em `App\Domain\Orcamento\PerguntasDoServico`.
