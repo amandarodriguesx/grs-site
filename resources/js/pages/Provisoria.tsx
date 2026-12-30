@@ -3,15 +3,11 @@ import { useT } from '@/i18n/useT';
 import { Metadados } from '@/layouts/Metadados';
 import { SiteLayout } from '@/layouts/SiteLayout';
 
-type Props = {
-    pagina: 'orcamento' | 'privacidade';
-};
-
-/** Guarda o lugar das páginas que a fase 1 ainda não fez. Sai na etapa 9. */
-export default function Provisoria({ pagina }: Props) {
+/** Guarda o lugar da política de privacidade. Sai na etapa 9. */
+export default function Provisoria() {
     const { name } = usePage().props;
     const t = useT();
-    const titulo = pagina === 'orcamento' ? t('layout.cta.orcamento') : t('layout.footer.privacidade');
+    const titulo = t('layout.footer.privacidade');
 
     return (
         <SiteLayout>

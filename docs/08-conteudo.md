@@ -103,6 +103,11 @@ Fotos: `resources/images/servicos/{quadra,skate,parkour,estrutura,laser}.jpg` (i
 | voltar_site | Voltar ao site | Back to the site |
 | voltar | Voltar | Back |
 | continuar / enviar | Continuar / Enviar pedido | Continue / Send request |
+| servicos (passo 1) | Quadra de futebol sintético · Pista de skate · Academia de parkour · Estrutura metálica · Corte a laser e dobra | Synthetic turf football court · Skate park · Parkour gym · Steel structure · Laser cutting and bending |
+| mais_detalhes | Quero detalhar mais (opcional) | Add more details (optional) |
+| confirmacao.mensagem (WhatsApp) | Olá! Sou :nome e enviei um pedido de orçamento pelo site. + serviço, cidade e medidas | Hello! I am :nome and I sent a quote request through the website. + service, city and size |
+
+O inglês dos serviços, o título e a descrição da página, "Quero detalhar mais" e a mensagem do WhatsApp são propostas, a revisar pelo cliente.
 
 ## Perguntas por serviço (`especificacoes.php`)
 
