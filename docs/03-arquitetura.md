@@ -9,7 +9,7 @@ As regras abaixo são verificadas por ferramentas (Pest arch, deptrac, PHPStan, 
 ```
 app/
 ├── Domain/                 # PHP puro: entidades, objetos de valor, regras, interfaces de repositório
-│   ├── Orcamento/          #   PedidoDeOrcamento, Telefone, Prazo, StatusDoPedido, PedidoDeOrcamentoRepositorio
+│   ├── Orcamento/          #   PedidoDeOrcamento, Contato, DetalhesDaObra, Telefone, PrazoDesejado, StatusDoPedido, PedidoDeOrcamentoRepositorio
 │   ├── Portfolio/          #   Projeto, CategoriaDeProjeto, ProjetoRepositorio
 │   ├── Catalogo/           #   Servico (as 5 frentes), ServicoRepositorio
 │   └── Compartilhado/      #   Idioma, Slug, TextoTraduzido, Email
@@ -101,7 +101,7 @@ public function store(EnviarPedidoDeOrcamentoRequest $request, EnviarPedidoDeOrc
 
 ### Erros
 
-- O domínio lança exceções próprias (`TelefoneInvalido`, `CaptchaRecusado`), filhas de `App\Domain\Compartilhado\ErroDeDominio`.
+- O domínio lança exceções próprias (`TelefoneInvalido`, `CaptchaRecusado`), que implementam `App\Domain\Compartilhado\ErroDeDominio`. A mensagem nunca leva o dado digitado, porque pode parar no log.
 - O `bootstrap/app.php` converte essas exceções em resposta (erro de validação no formulário, 422) num lugar só. Controllers não fazem `try/catch` de regra de negócio.
 
 ### Testes
