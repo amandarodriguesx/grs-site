@@ -12,7 +12,11 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 - [ ] **Prioridade entre os 5 serviços** e clientes típicos de cada um (hoje a quadra está em destaque).
 - [ ] **Números reais** para a faixa de credibilidade (obras entregues, anos, cidades). Sem eles, a faixa não aparece.
 - [ ] **Revisão do inglês** de `docs/08-conteudo.md`.
-- [ ] **Texto da política de privacidade** e quem é o responsável pelos dados (LGPD).
+- [ ] **Texto da política de privacidade** (`lang/*/privacidade.php`), que está no ar como provisório, com aviso no topo. Falta o cliente:
+  - preencher `[CNPJ]`, `[nome do responsável]` e `[empresas contratadas]` (hospedagem e e-mail, fase 4);
+  - confirmar que os dados não são vendidos nem usados para propaganda, e o prazo de 24 meses;
+  - depois da revisão, tirar o aviso.
+- [ ] **Apagar pedidos depois de 24 meses** (`grs:limpar-pedidos-antigos`): a política promete, mas o comando ainda não existe nem está em uma fase. O site não pode ir ao ar sem ele. Sugestão: fase 2.
 
 ## Produto
 

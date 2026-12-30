@@ -7,7 +7,7 @@ use App\Http\Controllers\ComponentesController;
 use App\Http\Controllers\EnviarPedidoDeOrcamentoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrcamentoController;
-use App\Http\Controllers\PaginaProvisoriaController;
+use App\Http\Controllers\PrivacidadeController;
 use App\Http\Middleware\DefinirIdioma;
 use Illuminate\Support\Facades\Route;
 
@@ -29,8 +29,7 @@ foreach (Idioma::cases() as $idioma) {
                 ->middleware('throttle:orcamento')
                 ->name('orcamento.enviar');
 
-            // Provisória até a etapa 9 da fase 1.
-            Route::get($endereco('privacidade', 'privacy'), PaginaProvisoriaController::class)->name('privacidade');
+            Route::get($endereco('privacidade', 'privacy'), PrivacidadeController::class)->name('privacidade');
         });
 }
 
