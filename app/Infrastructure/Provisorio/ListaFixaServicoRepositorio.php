@@ -11,6 +11,11 @@ use App\Domain\Compartilhado\TextoTraduzido;
 /** Os serviços de docs/08-conteudo.md, até o painel cadastrá-los na fase 2 (ADR 0011). */
 final class ListaFixaServicoRepositorio implements ServicoRepositorio
 {
+    public function porCodigo(string $codigo): ?Servico
+    {
+        return array_find($this->todos(), fn (Servico $servico): bool => $servico->codigo === $codigo);
+    }
+
     public function todos(): array
     {
         return [

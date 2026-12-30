@@ -8,4 +8,6 @@ interface ServicoRepositorio
 {
     /** @return list<Servico> na ordem em que aparecem no site */
     public function todos(): array;
+
+    public function porCodigo(string $codigo): ?Servico;
 }

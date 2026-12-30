@@ -28,6 +28,11 @@ test('lista os serviços com os textos do idioma pedido', function (): void {
         {
             return [servicoDeTeste('skate')];
         }
+
+        public function porCodigo(string $codigo): ?Servico
+        {
+            return null;
+        }
     };
 
     expect((new ListarServicos($repositorio))->executar(Idioma::Ingles))->toEqual([
