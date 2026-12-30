@@ -68,7 +68,7 @@ Exemplos de texto:
 
 ## Tipografia
 
-- Três famílias, todas do Google Fonts: Saira (títulos, 700 e 800, com itálico), Barlow (texto) e IBM Plex Mono (rótulos). Carregue com `display=swap`.
+- Três famílias, guardadas no próprio site (ADR 0015): Saira (títulos, 700 normal e 800 itálico), Barlow (texto) e IBM Plex Mono (rótulos). Carregue com `display=swap`.
 - A Saira tem curvas quadradas, com laterais retas e cantos arredondados, que repetem o G e o S da logo. O itálico pesado vem da referência do cliente.
 - `display-xl` só no hero. `display-lg` em frases de impacto e títulos de seção grandes. `heading` (sem itálico) em títulos de bloco.
 - `title` para nomes de projeto e de serviço. `body` para texto corrido, com linhas de até 68 caracteres. `body-sm` para legendas e apoio.
@@ -153,7 +153,7 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | Pontos de quebra | `sm` 640, `md` 768, `lg` 1024, `xl` 1440 |
 
 - `bronze` não vira classe: só existe dentro dos SVGs da logo.
-- As fontes vêm do Google Fonts com `display=swap`, carregadas no `app.blade.php` com `preconnect`.
+- As fontes ficam no próprio site (`resources/css/fontes.css`, ADR 0015), com `preload` das duas da primeira tela no `app.blade.php`.
 - Os componentes de referência (`design/components/`) mostram as classes CSS do design system. No React, eles viram componentes em `resources/js/components/ui/` com as mesmas variantes e regras.
 - Ícones: `lucide-react`, sempre pelo componente `Icon` (traço de 1,5). Bola, skate, corte a laser e WhatsApp não têm equivalente no Lucide e estão em `components/ui/icones.ts`, com os traços do mockup.
 - Logos e ícones do site: `public/brand/`. Fotos: `resources/images/` (passam pelo Vite, que gera WebP e tamanhos).

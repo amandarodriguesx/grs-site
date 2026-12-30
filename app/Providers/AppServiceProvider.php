@@ -22,6 +22,7 @@ use Illuminate\Mail\Markdown;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -53,6 +54,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // A página já chega escrita do servidor, então o JavaScript espera a foto principal.
+        Vite::usePreloadTagAttributes(fn (string $origem, string $endereco): array => str_ends_with($endereco, '.js') ? ['fetchpriority' => 'low'] : []);
 
         RateLimiter::for('orcamento', (new LimiteDeEnvios)->limites(...));
 

@@ -1,0 +1,52 @@
+/*
+ * Fontes no próprio site, dos pacotes @fontsource (ADR 0015). Só os pesos do design system e o alfabeto latino, que
+ * cobre português e inglês. Os nomes são os de design/tokens/tokens.json.
+ */
+
+@font-face {
+    font-family: 'Saira';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('@fontsource/saira/files/saira-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Saira';
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+    src: url('@fontsource/saira/files/saira-latin-800-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('@fontsource/barlow/files/barlow-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('@fontsource/barlow/files/barlow-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}

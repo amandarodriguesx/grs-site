@@ -10,9 +10,10 @@
         <link rel="icon" href="/brand/grs-icone-512.png" type="image/png" sizes="512x512">
         <link rel="apple-touch-icon" href="/brand/grs-icone-180.png">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+        {{-- As fontes do título e do texto da primeira tela (resources/css/fontes.css). --}}
+        @foreach (['@fontsource/saira/files/saira-latin-800-italic.woff2', '@fontsource/barlow/files/barlow-latin-400-normal.woff2'] as $fonte)
+            <link rel="preload" href="{{ Vite::asset('node_modules/'.$fonte) }}" as="font" type="font/woff2" crossorigin>
+        @endforeach
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])

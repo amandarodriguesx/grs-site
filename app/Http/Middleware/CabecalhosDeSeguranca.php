@@ -43,8 +43,8 @@ final class CabecalhosDeSeguranca
         return [
             ...$this->politicaComum(),
             'script-src' => ["'self'", "'nonce-{$nonce}'", 'https://challenges.cloudflare.com', ...$vite],
-            'style-src' => ["'self'", "'nonce-{$nonce}'", 'https://fonts.googleapis.com', ...$vite],
-            'font-src' => ["'self'", 'https://fonts.gstatic.com'],
+            'style-src' => ["'self'", "'nonce-{$nonce}'", ...$vite],
+            'font-src' => ["'self'", ...$vite],
             'img-src' => ["'self'", 'data:', ...$vite],
             'connect-src' => ["'self'", ...$vite, ...str_replace('http', 'ws', $vite)],
             'frame-src' => ['https://challenges.cloudflare.com'],

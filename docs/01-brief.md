@@ -119,7 +119,7 @@ A direção proposta é "aço à noite": fundo grafite quase preto, metal frio c
 | Acento laranja | #EF8F22 |
 | Aço (letras da logo) | #BFC1BF |
 
-**Tipografia:** Saira 800 itálico para títulos (as curvas quadradas repetem o G e o S da logo, e o itálico pesado vem da referência do cliente), Barlow para texto e IBM Plex Mono para rótulos técnicos, todas do Google Fonts. A mono dá aos projetos um ar de ficha técnica, com campos como tipo, local e ano.
+**Tipografia:** Saira 800 itálico para títulos (as curvas quadradas repetem o G e o S da logo, e o itálico pesado vem da referência do cliente), Barlow para texto e IBM Plex Mono para rótulos técnicos, todas guardadas no próprio site (ADR 0015). A mono dá aos projetos um ar de ficha técnica, com campos como tipo, local e ano.
 
 **Elementos gráficos:** linhas de luz laranja com brilho como separadores, recorte inclinado na foto do bloco Sobre, "//" antes de rótulos, grade técnica sutil ao fundo e botões com cantos de 6px.
 

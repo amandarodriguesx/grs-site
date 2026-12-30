@@ -39,3 +39,13 @@ test('HSTS só vai em produção e com HTTPS', function (): void {
     get('https://localhost/')->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     get('http://localhost/')->assertHeaderMissing('Strict-Transport-Security');
 });
+
+test('as fontes vêm do próprio site, e nenhuma visita passa pelo Google', function (): void {
+    $resposta = get('/');
+
+    $resposta->assertSee('as="font" type="font/woff2" crossorigin', false);
+
+    foreach ([(string) $resposta->getContent(), (string) $resposta->headers->get('Content-Security-Policy-Report-Only')] as $texto) {
+        expect($texto)->not->toMatch('/fonts\.(googleapis|gstatic)\.com/');
+    }
+});

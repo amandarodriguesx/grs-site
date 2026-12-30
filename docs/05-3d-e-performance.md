@@ -14,20 +14,27 @@ O 3D é o diferencial do site, mas o site funciona inteiro sem ele. Ele entra na
 | JavaScript da primeira tela (sem 3D) | até 200 KB comprimido |
 | Cada modelo 3D | até cerca de 3 MB |
 
+## Como medir
+
+- **No GitHub:** o job "Lighthouse" roda em todo pull request, mede `/`, `/en` e `/orcamento` três vezes cada e falha fora da meta. O relatório fica em "Artifacts" por 14 dias.
+- **Como em produção:** `scripts/servidor-de-medicao.mjs` põe HTTPS, HTTP/2, compressão e cache na frente do Laravel. Sem ele, o Lighthouse mede o `artisan serve`, e não o site.
+- **INP** só existe com visitas reais. O job avisa, sem falhar, se o TBT passar de 200 ms; o INP fica para o analytics da fase 4.
+
 ## Imagens
 
 - A foto do hero é o LCP: `fetchpriority="high"`, sem `loading="lazy"`, em AVIF e WebP com `srcset` (640, 1024, 1600 e 2400px, até a largura do original).
 - O `sizes` do hero conta com a altura (`larguraParaCobrir()`): no celular a foto aparece bem mais larga que a tela.
+- Até 480px de largura, o hero usa um corte em pé da mesma foto (`corte=480x680&foco=focal-...`, em `vite.config.ts`): aparece igual na tela e pesa menos da metade.
 - As outras fotos do carrossel do hero só entram na página depois do evento `load`.
-- Todas as outras fotos com `loading="lazy"`, `decoding="async"`, `width` e `height` (para não pular layout).
+- Todas as outras fotos só entram depois do evento `load` (componente `Imagem`), com `loading="lazy"`, `decoding="async"`, `width` e `height` (para não pular layout).
 - O Vite gera os formatos e tamanhos (plugin `vite-imagetools`, instalado na fase 1). Originais em `resources/images/`.
 - Fotos enviadas pelo painel ganham versões menores na hora do upload (conversões do `spatie/laravel-medialibrary` ou equivalente, decidir na fase 2).
 
 ## Fontes
 
-- Saira, Barlow e IBM Plex Mono com `display=swap` e `preconnect` para `fonts.gstatic.com`.
-- Só os pesos usados: Saira 700/800 (normal e itálico), Barlow 400/500/600, Plex Mono 500.
-- Se o LCP sofrer por causa das fontes, hospedar localmente com `@fontsource` (ADR).
+- Saira, Barlow e IBM Plex Mono no próprio site, dos pacotes `@fontsource`, com `font-display: swap` (`resources/css/fontes.css`, ADR 0015).
+- Só os pesos usados: Saira 700 normal e 800 itálico, Barlow 400/500/600, Plex Mono 500. Peso novo = `@font-face` novo.
+- As duas da primeira tela (Saira 800 itálico e Barlow 400) têm `preload` no `app.blade.php`.
 
 ## 3D (fase 3)
 
