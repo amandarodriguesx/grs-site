@@ -37,7 +37,7 @@ class HandleInertiaRequests extends Middleware
         $rota = $request->route();
         $nome = (string) $rota?->getName();
 
-        // Páginas fora do site público, como /componentes, não têm versão em outro idioma.
+        // Páginas fora do site público, como as do painel, não têm versão em outro idioma.
         if (! Str::startsWith($nome, $atual->sigla().'.')) {
             return ['atual' => $atual->tag(), 'canonical' => null, 'alternativas' => []];
         }

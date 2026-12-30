@@ -49,7 +49,7 @@ export function PoliticaDePrivacidade() {
                 <Bloco
                     titulo={t('privacidade.terceiros.titulo')}
                     texto={t('privacidade.terceiros.texto')}
-                    itens={(['hospedagem', 'cloudflare', 'google', 'whatsapp'] as const).map((item) =>
+                    itens={(['hospedagem', 'cloudflare', 'whatsapp'] as const).map((item) =>
                         t(`privacidade.terceiros.itens.${item}`),
                     )}
                 />

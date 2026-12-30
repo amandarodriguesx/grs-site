@@ -31,6 +31,8 @@ return [
         'laser' => ['titulo' => 'Corte a laser e dobra', 'descricao' => 'Peças em chapa sob medida'],
     ],
     'campos' => [
+        'exemplo_whatsapp' => '(41) 90000-0000',
+        'exemplo_email' => 'voce@email.com',
         'opcional' => '(opcional)',
         'se_souber' => '(se souber)',
         'selecione' => 'Selecione',

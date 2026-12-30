@@ -195,6 +195,8 @@ export type Textos = {
             };
         };
         campos: {
+            exemplo_whatsapp: string;
+            exemplo_email: string;
             opcional: string;
             se_souber: string;
             selecione: string;
@@ -408,7 +410,6 @@ export type Textos = {
             itens: {
                 hospedagem: string;
                 cloudflare: string;
-                google: string;
                 whatsapp: string;
             };
         };

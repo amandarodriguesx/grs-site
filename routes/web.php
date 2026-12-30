@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Domain\Compartilhado\Idioma;
-use App\Http\Controllers\ComponentesController;
 use App\Http\Controllers\EnviarPedidoDeOrcamentoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrcamentoController;
@@ -31,9 +30,4 @@ foreach (Idioma::cases() as $idioma) {
 
             Route::get($endereco('privacidade', 'privacy'), PrivacidadeController::class)->name('privacidade');
         });
-}
-
-// Conferência visual dos componentes. Só existe no ambiente local.
-if (app()->isLocal()) {
-    Route::get('/componentes', ComponentesController::class)->name('componentes');
 }
