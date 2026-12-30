@@ -58,6 +58,10 @@ Crie o atalho `sail` (uma vez): `echo "alias sail='./vendor/bin/sail'" >> ~/.bas
 | E-mails de teste (Mailpit) | http://localhost:8025 |
 | MySQL (para o PhpStorm) | `localhost:3306`, usuário e senha do `.env` |
 
+## Fila
+
+O serviço `fila` do `compose.yaml` sobe junto com o `sail up -d` e manda os e-mails dos pedidos de orçamento. Se um e-mail não chegar ao Mailpit, veja `sail logs fila` e `sail artisan queue:failed`.
+
 ## Problemas comuns
 
 - **"port is already allocated"**: algo usa a porta 80 ou 3306, quase sempre o XAMPP. Feche-o ou mude `APP_PORT` e `FORWARD_DB_PORT` no `.env`.
