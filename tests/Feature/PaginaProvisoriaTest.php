@@ -14,8 +14,6 @@ test('cada página provisória responde no idioma do endereço, com os textos do
             ->where('pagina', $nome)
             ->where('textos.layout.cta.orcamento', $botao));
 })->with([
-    ['/orcamento', 'orcamento', 'Solicitar orçamento'],
-    ['/en/quote', 'orcamento', 'Request a quote'],
     ['/privacidade', 'privacidade', 'Solicitar orçamento'],
     ['/en/privacy', 'privacidade', 'Request a quote'],
 ]);

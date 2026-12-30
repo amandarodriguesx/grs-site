@@ -61,7 +61,8 @@ class GerarTiposDosTextos extends Command
         $linhas = '';
 
         foreach ($valor as $chave => $filho) {
-            $linhas .= "{$recuo}{$chave}: {$this->tipo($filho, $nivel + 1)};\n";
+            $nome = preg_match('/^[a-z_][a-z0-9_]*$/i', (string) $chave) === 1 ? $chave : "'{$chave}'";
+            $linhas .= "{$recuo}{$nome}: {$this->tipo($filho, $nivel + 1)};\n";
         }
 
         return "{\n{$linhas}".str_repeat('    ', $nivel).'}';

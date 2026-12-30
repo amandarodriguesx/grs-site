@@ -30,3 +30,14 @@ export function useT() {
 
     return (chave: ChaveDeTexto, trocas?: Trocas) => traduzir(textos, chave, trocas);
 }
+
+/** Texto de um código que vem do servidor, como o de um serviço. Sem o texto, vale o padrão. */
+export function useTextoDoCodigo() {
+    const { textos } = usePage().props;
+
+    return (chave: string, padrao: string) => {
+        const texto = traduzir(textos, chave);
+
+        return texto === chave ? padrao : texto;
+    };
+}

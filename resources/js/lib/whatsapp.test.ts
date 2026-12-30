@@ -16,3 +16,9 @@ test.each([
 ])('mostra %s como %s', (numero, esperado) => {
     expect(formatarWhatsApp(numero)).toBe(esperado);
 });
+
+test('a mensagem vai escrita no link, com acentos e quebras de linha', () => {
+    expect(linkDoWhatsApp('5541900000000', 'Olá!\nServiço: 1 & 2')).toBe(
+        'https://wa.me/5541900000000?text=Ol%C3%A1!%0AServi%C3%A7o%3A%201%20%26%202',
+    );
+});

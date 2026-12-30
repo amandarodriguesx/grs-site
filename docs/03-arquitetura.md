@@ -95,7 +95,8 @@ public function store(EnviarPedidoDeOrcamentoRequest $request, EnviarPedidoDeOrc
 {
     $enviado = $casoDeUso->executar($request->paraDados());
 
-    return to_route('orcamento.confirmacao', ['pedido' => $enviado->id]);
+    // A confirmação aparece no mesmo endereço, com os dados na sessão.
+    return to_route('pt.orcamento')->with('pedido_enviado', [/* primeiro nome e serviço */]);
 }
 ```
 
@@ -118,7 +119,7 @@ public function store(EnviarPedidoDeOrcamentoRequest $request, EnviarPedidoDeOrc
 ```
 resources/js/
 ├── app.tsx, ssr.tsx       # entradas do Inertia (cliente e SSR)
-├── pages/                 # uma por rota: Home, Orcamento/Index, Orcamento/Confirmacao, Servicos/Show, Projetos/Index, Projetos/Show
+├── pages/                 # uma por rota: Home, Orcamento (formulário e confirmação), Servicos/Show, Projetos/Index, Projetos/Show
 ├── layouts/               # SiteLayout: topo, rodapé, faixa de orçamento, WhatsApp flutuante
 ├── sections/              # blocos de página: Hero, ServicosGrid, Sobre, ObrasEntregues, ComoTrabalhamos, CtaOrcamento
 ├── components/ui/         # peças sem regra de negócio: Button, Eyebrow, ServiceCard, ProjectCard, Field, Stepper, Icon
