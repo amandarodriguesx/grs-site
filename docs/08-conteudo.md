@@ -95,6 +95,7 @@ Fotos: `resources/images/servicos/{quadra,skate,parkour,estrutura,laser}.jpg` (i
 | passo3.titulo | Como falamos com você? | How can we reach you? |
 | campo.nome | Nome — erro: Informe seu nome. | Name — error: Please enter your name. |
 | campo.whatsapp | WhatsApp — erro: Informe um WhatsApp com DDD. | WhatsApp — error: Please enter a WhatsApp number with area code. |
+| exemplos dentro dos campos | (41) 90000-0000 · voce@email.com | (41) 90000-0000 · you@email.com |
 | campo.email | E-mail (opcional) | Email (optional) |
 | consentimento | Autorizo a GRS a usar estes dados para responder ao meu pedido, conforme a política de privacidade. — erro: Precisamos da sua autorização para responder. | I authorize GRS to use this information to reply to my request, under the privacy policy. — error: We need your permission to reply. |
 | confirmacao.titulo | Pedido recebido | Request received |

@@ -26,7 +26,7 @@ O site guarda dados pessoais (nome, WhatsApp, e-mail, fotos do local) e tem um p
 ## Cabeçalhos e transporte
 
 - HTTPS obrigatório em produção, com HSTS (`max-age=31536000; includeSubDomains`).
-- CSP com `nonce` para os scripts do Vite e liberando só o necessário: `challenges.cloudflare.com` (Turnstile), `fonts.googleapis.com` e `fonts.gstatic.com` (fontes). Fica em `Content-Security-Policy-Report-Only` até a fase 4. O middleware `CabecalhosDeSeguranca` monta estes cabeçalhos, sem pacote, com uma política para o site e outra para o painel (ADR 0010).
+- CSP com `nonce` para os scripts do Vite e liberando só o necessário: `challenges.cloudflare.com` (Turnstile). Fica em `Content-Security-Policy-Report-Only` até a fase 4. O middleware `CabecalhosDeSeguranca` monta estes cabeçalhos, sem pacote, com uma política para o site e outra para o painel (ADR 0010).
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` sem câmera, microfone e geolocalização, `X-Frame-Options: DENY`.
 - Cookies `Secure`, `HttpOnly`, `SameSite=Lax`.
 

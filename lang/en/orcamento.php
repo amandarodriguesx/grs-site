@@ -31,6 +31,8 @@ return [
         'laser' => ['titulo' => 'Laser cutting and bending', 'descricao' => 'Custom sheet metal parts'],
     ],
     'campos' => [
+        'exemplo_whatsapp' => '(41) 90000-0000',
+        'exemplo_email' => 'you@email.com',
         'opcional' => '(optional)',
         'se_souber' => '(if known)',
         'selecione' => 'Select',

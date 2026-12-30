@@ -161,6 +161,8 @@ test('com captcha ligado, não envia sem o código', () => {
     tocar(/orcamento\.enviar/);
 
     expect(screen.getByRole('alert').textContent).toBe('orcamento.erros.captcha');
+    // A mensagem manda falar no WhatsApp: o link vem junto.
+    expect(screen.getByRole('link', { name: /cta\.whatsapp/ }).getAttribute('href')).toBe('https://wa.me/5541900000000');
     expect(post).not.toHaveBeenCalled();
 });
 

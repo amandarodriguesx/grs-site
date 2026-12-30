@@ -18,6 +18,9 @@
         "check": "npm run tokens:check && npm run rotas && npm run textos:check && npm run lint && npm run types && npm run test && npm run build && npm run build:ssr"
     },
     "dependencies": {
+        "@fontsource/barlow": "^6.0.1",
+        "@fontsource/ibm-plex-mono": "^6.0.1",
+        "@fontsource/saira": "^6.0.1",
         "@inertiajs/react": "^3.12.0",
         "lucide-react": "^1.96.0",
         "react": "^19.2.0",

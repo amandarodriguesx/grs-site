@@ -36,7 +36,6 @@ return [
         'itens' => [
             'hospedagem' => 'Hospedagem do site e envio de e-mails: [empresas contratadas].',
             'cloudflare' => 'Cloudflare Turnstile, que confere se quem envia o pedido é uma pessoa.',
-            'google' => 'Google Fonts, que entrega as letras usadas nas páginas e recebe o seu endereço IP.',
             'whatsapp' => 'WhatsApp, se você escolher conversar por lá.',
         ],
     ],

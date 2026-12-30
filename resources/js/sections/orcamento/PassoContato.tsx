@@ -1,6 +1,10 @@
+import { usePage } from '@inertiajs/react';
+import { ButtonLink } from '@/components/ui/Button';
 import { Captcha } from '@/components/ui/Captcha';
 import { CheckboxField, TextField } from '@/components/ui/Field';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
+import { linkDoWhatsApp } from '@/lib/whatsapp';
 import type { PropsDoPasso } from '@/sections/orcamento/tipos';
 import { useRotas } from '@/sections/useRotas';
 
@@ -9,6 +13,7 @@ type Props = PropsDoPasso & {
 };
 
 export function PassoContato({ dados, erros, mudar, captcha }: Props) {
+    const { contato } = usePage().props;
     const t = useT();
     const { privacidade } = useRotas();
     const erroDoEnvio = erros.envio ?? erros.captcha;
@@ -28,7 +33,7 @@ export function PassoContato({ dados, erros, mudar, captcha }: Props) {
                     label={t('orcamento.campos.whatsapp')}
                     type="tel"
                     autoComplete="tel"
-                    placeholder="(41) 90000-0000"
+                    placeholder={t('orcamento.campos.exemplo_whatsapp')}
                     value={dados.whatsapp}
                     error={erros.whatsapp}
                     onChange={({ target }) => mudar({ whatsapp: target.value })}
@@ -38,7 +43,7 @@ export function PassoContato({ dados, erros, mudar, captcha }: Props) {
                     hint={t('orcamento.campos.opcional')}
                     type="email"
                     autoComplete="email"
-                    placeholder="voce@email.com"
+                    placeholder={t('orcamento.campos.exemplo_email')}
                     value={dados.email}
                     error={erros.email}
                     onChange={({ target }) => mudar({ email: target.value })}
@@ -68,9 +73,20 @@ export function PassoContato({ dados, erros, mudar, captcha }: Props) {
                 />
             )}
             {erroDoEnvio && (
-                <p role="alert" className="body-sm border-l-2 border-danger pl-4 text-danger">
-                    {erroDoEnvio}
-                </p>
+                <div className="flex flex-col items-start gap-4 border-l-2 border-danger pl-4">
+                    <p role="alert" className="body-sm text-danger">
+                        {erroDoEnvio}
+                    </p>
+                    {/* As mensagens mandam falar no WhatsApp, e no celular esta página não tem outro link. */}
+                    <ButtonLink
+                        href={linkDoWhatsApp(contato.whatsapp)}
+                        variant="outline"
+                        external
+                        onClick={() => registrarEvento('whatsapp_clicado', { origem: 'orcamento' })}
+                    >
+                        {t('layout.cta.whatsapp')}
+                    </ButtonLink>
+                </div>
             )}
         </>
     );
