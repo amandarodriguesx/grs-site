@@ -21,6 +21,7 @@ Quando uma destas for decidida, atualize aqui, troque os marcadores no código e
 ## Produto
 
 - [ ] **"Projetos" e "Galeria" no menu**: o mockup tem os dois. Sugestão: "Projetos" leva à lista de obras e "Galeria" é a mesma lista em modo só fotos, ou sai do menu. Decidir com o cliente na fase 2.
+- [ ] **Item do menu marcado na seção em que a pessoa está** (pedido em 30/12/2026, próximo a fazer): ao ir de "Início" para "A empresa", "Serviços" ou "Projetos", a marca laranja do menu deve passar para o item escolhido, para ficar claro que a pessoa chegou ao lugar certo. Hoje essas opções levam a partes da home, e "Início" continua marcado.
 - [ ] **Cor do botão flutuante de WhatsApp**: hoje laranja (`accent`), coerente com a marca. A referência do cliente usa verde. Laranja até o cliente pedir o contrário.
 - [ ] **Envio automático pelo WhatsApp**: no MVP, a GRS recebe o pedido por e-mail e o visitante continua a conversa por um link `wa.me`. Mandar mensagem automática exige a API oficial do WhatsApp Business (custo e aprovação da Meta). Reavaliar depois do lançamento.
 - [ ] **Hero: carrossel ou cena 3D** (fase 3). O carrossel de fotos, aprovado em dezembro de 2026, ocupa o lugar onde a fase 3 previa a estrutura 3D que se monta com a rolagem. Decidir se a cena substitui o carrossel, vira um dos quadros ou vai para outra seção.

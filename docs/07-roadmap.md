@@ -63,13 +63,13 @@ O projeto anda em fases curtas. Cada fase termina em algo que dá para abrir e t
 1. **Componentes de UI** a partir de `design/components/` e dos mockups: `Button` (4 variantes), `Eyebrow`, `ServiceCard`, `ProjectCard`, `Field`, `Stepper`, `WhatsAppFab`, `Icon` (lucide, traço 1,5).
 2. **Layout do site**: topo (link ativo com borda inferior laranja de 2px), menu de celular em tela cheia, rodapé, convite final ao orçamento, WhatsApp flutuante, seletor PT/EN.
 3. **Idiomas**: rotas em `/` e `/en` com URLs traduzidas, middleware de idioma, arquivos `lang/pt_BR` e `lang/en` com os textos de `docs/08-conteudo.md`, `hreflang` e `canonical` (ADR 0005).
-4. **Home** idêntica ao mockup (`design/mockups/capturas/` e `source/Main.dc.html`): hero, serviços, Sobre, obras entregues, como trabalhamos, convite final. Serviços e obras chegam do controller (por enquanto de um seeder com as fotos de `resources/images/`). Imagens com `vite-imagetools`.
+4. **Home** idêntica ao mockup (`design/mockups/capturas/` e `source/Main.dc.html`): hero, serviços, Sobre, obras entregues, como trabalhamos, convite final. Serviços e obras chegam do controller (por enquanto de uma lista fixa, com as fotos de `resources/images/`: ADR 0011). Imagens com `vite-imagetools`.
 5. **Domínio do orçamento**: `PedidoDeOrcamento`, objetos de valor (`Telefone`, `Email`, `Cidade`, `PrazoDesejado`, `Servico`), `StatusDoPedido`, repositório, testes de unidade.
 6. **Caso de uso `EnviarPedidoDeOrcamento`** com as portas `VerificadorDeCaptcha`, `NotificadorDePedido` e `ArmazenamentoDeFotos`, e as implementações (Turnstile, e-mail pelo Mailpit, disco privado). Rate limit e validação conforme `docs/04-seguranca.md`.
 7. **Página de orçamento** em 3 passos + confirmação, como `source/Orcamento.dc.html`. `?servico=quadras` já marca o serviço. Confirmação com link `https://wa.me/<GRS_WHATSAPP>` e texto pronto com o resumo.
 8. **Página de privacidade** (texto provisório marcado para revisão do cliente).
 9. **Eventos de analytics** num só lugar (`lib/analytics.ts`), ainda sem fornecedor: clique em "Solicitar orçamento", envio do formulário, clique no WhatsApp.
-10. **Lighthouse CI** ligado (variável `LIGHTHOUSE_ENABLED=true` no GitHub) com as metas de `docs/05-3d-e-performance.md`.
+10. **Lighthouse CI** ligado em todo pull request com as metas de `docs/05-3d-e-performance.md`.
 
 **Critério de saída:** algumas pessoas reais pedem orçamento pelo celular; o e-mail chega no Mailpit com fotos; nenhuma verificação falha; Lighthouse dentro da meta.
 
@@ -86,6 +86,7 @@ O projeto anda em fases curtas. Cada fase termina em algo que dá para abrir e t
 1. **Domínio do portfólio e do catálogo**: `Projeto`, `CategoriaDeProjeto`, `Servico`, com textos em PT e EN. Escolher e registrar em ADR o pacote de campos traduzíveis e o de fotos.
 2. **Painel**: recursos de Projetos (fotos, categoria, cidade, ano, descrição, destaque, publicado), Serviços (textos e foto) e Pedidos de orçamento (lista, filtro por status, detalhe com fotos por URL assinada, mudança de status por caso de uso, exportar e apagar dados).
 3. **Páginas de serviço** (`/servicos/{slug}`), cada uma com obras daquela categoria e o convite ao orçamento com o serviço já marcado.
+   O visual está no projeto de design "GRS — Mockups do site" (`Servico.dc.html`, `ServicoCelular.dc.html` e as variações Skate, Parkour, Estruturas e Laser), ainda não copiado para `design/mockups/`. Os cards da home passam a abrir estas páginas, em vez do orçamento.
 4. **Projetos**: lista com filtro por categoria (`/projetos`) e página de cada obra com galeria, ficha técnica e "Quer algo parecido?".
 5. **Página Sobre e processo**; depoimentos e perguntas frequentes só se houver conteúdo real.
 6. **Faixa de números** na home só com números reais vindos do painel.
@@ -121,7 +122,9 @@ O projeto anda em fases curtas. Cada fase termina em algo que dá para abrir e t
 3. Analytics escolhido e ligado aos eventos da fase 1 (com consentimento se usar cookies).
 4. Hospedagem com PHP 8.4, Node (para o SSR), MySQL, Redis opcional e HTTPS; deploy automático pelo GitHub. Decidir em ADR.
 5. Domínio, e-mail do domínio e Turnstile com as chaves de produção.
-6. CSP valendo (sai do modo relatório), backups diários testados, `APP_DEBUG=false`.
-7. Revisão final de textos e da política de privacidade com o cliente.
+6. Se a hospedagem usar proxy: `trustProxies` no `bootstrap/app.php`. Sem ele, todos os visitantes contam como um IP no limite de envios, e o HSTS não sai.
+7. Páginas de erro com a marca nos dois idiomas (404, 419, 500), e aviso no formulário quando a sessão vence antes do envio.
+8. CSP valendo (sai do modo relatório), backups diários testados, `APP_DEBUG=false`.
+9. Revisão final de textos e da política de privacidade com o cliente.
 
 **Critério de saída:** site no ar, primeiro pedido real recebido.
