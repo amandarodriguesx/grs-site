@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { HeroCarousel } from '@/components/ui/HeroCarousel';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { larguraParaCobrir, montarFoto } from '@/lib/foto';
 import { useRotas } from '@/sections/useRotas';
 import condominio from '../../images/hero/hero-condominio.jpg?w=640;1024;1600;2400&format=avif;webp;jpg&as=picture';
@@ -49,7 +50,7 @@ export function Hero() {
                     <span className="block">{t('home.hero.linha_2')}</span>
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                    <ButtonLink href={orcamento} arrow>
+                    <ButtonLink href={orcamento} arrow onClick={() => registrarEvento('orcamento_clicado', { origem: 'hero' })}>
                         {t('layout.cta.orcamento')}
                     </ButtonLink>
                     <ButtonLink href="#servicos" variant="outline" arrow>

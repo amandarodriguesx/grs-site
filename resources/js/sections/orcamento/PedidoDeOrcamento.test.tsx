@@ -4,6 +4,9 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { PedidoDeOrcamento } from '@/sections/orcamento/PedidoDeOrcamento';
 import type { FormularioDeOrcamento } from '@/types/orcamento';
 
+const registrarEvento = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/analytics', () => ({ registrarEvento }));
+
 // Sem os textos, cada um aparece pela chave.
 vi.mock('@inertiajs/react', async (importar) => ({
     ...(await importar<typeof import('@inertiajs/react')>()),
@@ -36,6 +39,7 @@ const formulario: FormularioDeOrcamento = {
 const post = vi.spyOn(router, 'post');
 
 beforeEach(() => {
+    registrarEvento.mockReset();
     post.mockReset().mockImplementation(() => {});
 });
 afterEach(cleanup);
@@ -81,7 +85,7 @@ test('as perguntas mudam com o serviço e ficam recolhidas', () => {
     expect(screen.getByLabelText('detalhes_da_pintura')).toBeTruthy();
 });
 
-test('envia tudo o que foi preenchido nos três passos', () => {
+test('envia tudo o que foi preenchido nos três passos', async () => {
     abrir({ servicoMarcado: 'skate' });
     continuar();
     escrever('orcamento.campos.cidade', 'Curitiba, PR');
@@ -121,6 +125,13 @@ test('envia tudo o que foi preenchido nos três passos', () => {
         whatsapp: '(41) 90000-0000',
         consentimento: true,
     });
+
+    // O evento conta só depois que o servidor aceita, e não leva nenhum dado da pessoa.
+    expect(registrarEvento).not.toHaveBeenCalled();
+    await act(async () => {
+        await post.mock.calls[0]?.[2]?.onSuccess?.({} as never);
+    });
+    expect(registrarEvento.mock.calls).toEqual([['pedido_enviado', { servico: 'skate' }]]);
 });
 
 test('um erro do servidor leva ao passo do campo', async () => {
@@ -159,4 +170,7 @@ test('a confirmação leva ao WhatsApp da GRS com a mensagem pronta', () => {
     const link = screen.getByRole('link', { name: /confirmacao\.whatsapp/ }).getAttribute('href');
     expect(link).toContain('https://wa.me/5541900000000?text=orcamento.confirmacao.mensagem');
     expect(document.activeElement).toBe(screen.getByRole('heading'));
+
+    fireEvent.click(screen.getByRole('link', { name: /confirmacao\.whatsapp/ }));
+    expect(registrarEvento).toHaveBeenCalledWith('whatsapp_clicado', { origem: 'confirmacao' });
 });

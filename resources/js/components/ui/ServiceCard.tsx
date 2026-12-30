@@ -14,12 +14,14 @@ type Props = {
     icon: LucideIcon;
     /** Título maior no desktop, para o card que ocupa duas linhas da grade. */
     featured?: boolean;
+    onClick?: () => void;
 };
 
-export function ServiceCard({ title, description, cta, href, photo, icon, featured = false }: Props) {
+export function ServiceCard({ title, description, cta, href, photo, icon, featured = false, onClick }: Props) {
     return (
         <Link
             href={href}
+            onClick={onClick}
             className="group relative flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-md border border-line bg-surface p-5 transition-colors duration-150 hover:border-accent/70 motion-reduce:transition-none lg:min-h-75"
         >
             <Imagem

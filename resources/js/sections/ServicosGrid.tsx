@@ -1,6 +1,7 @@
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ServiceCard } from '@/components/ui/ServiceCard';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { montarFoto } from '@/lib/foto';
 import { VISUAL_DOS_SERVICOS } from '@/sections/servicos';
 import { useRotas } from '@/sections/useRotas';
@@ -38,6 +39,7 @@ export function ServicosGrid({ servicos }: { servicos: Servico[] }) {
                                         description={descricao}
                                         cta={t('home.servicos.saiba_mais')}
                                         href={orcamentoDe(codigo)}
+                                        onClick={() => registrarEvento('orcamento_clicado', { origem: 'servicos', servico: codigo })}
                                         photo={montarFoto(visual.imagem, {
                                             alt: descricaoDaFoto,
                                             focal: visual.focal,

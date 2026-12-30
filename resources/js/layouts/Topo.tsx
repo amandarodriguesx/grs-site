@@ -5,6 +5,7 @@ import { useT } from '@/i18n/useT';
 import { LinkDoSite } from '@/layouts/LinkDoSite';
 import { MenuDoCelular } from '@/layouts/MenuDoCelular';
 import { useItensDoMenu } from '@/layouts/useItensDoMenu';
+import { registrarEvento } from '@/lib/analytics';
 import { useRolou } from '@/lib/useRolou';
 import { useRotas } from '@/sections/useRotas';
 
@@ -47,6 +48,7 @@ export function Topo({ sobreFoto }: Props) {
 
                 <Link
                     href={rotas.orcamento}
+                    onClick={() => registrarEvento('orcamento_clicado', { origem: 'topo' })}
                     className="hidden min-h-12 items-center gap-3 rounded-md border-2 border-accent px-4 text-sm leading-tight font-semibold tracking-wider uppercase shadow-glow-soft transition-shadow duration-150 hover:shadow-glow-accent motion-reduce:transition-none lg:flex"
                 >
                     <span className="text-accent">

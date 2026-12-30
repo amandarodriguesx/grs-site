@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 import { Stepper } from '@/components/ui/Stepper';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { passoDoErro, temDDD } from '@/lib/orcamento';
 import { PassoContato } from '@/sections/orcamento/PassoContato';
 import { PassoDetalhes } from '@/sections/orcamento/PassoDetalhes';
@@ -120,6 +121,7 @@ export function PedidoDeOrcamento({ formulario, enviado, chaveDoCaptcha }: Props
 
         form.post(orcamento, {
             preserveScroll: 'errors',
+            onSuccess: () => registrarEvento('pedido_enviado', { servico: dados.servico }),
             onError: (recebidos) => {
                 form.setData('captcha', '');
                 setTentativa((atual) => atual + 1);
