@@ -81,14 +81,22 @@ jobs:
     name: Lighthouse (performance e acessibilidade)
     runs-on: ubuntu-latest
     needs: [backend, frontend]
-    # Ligue na fase 1: Settings → Secrets and variables → Actions → Variables → LIGHTHOUSE_ENABLED=true
-    if: vars.LIGHTHOUSE_ENABLED == 'true'
+    # O site como em produção, com o que o .env.example pede do Docker trocado por arquivos.
+    env:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, intl, pdo_sqlite, gd, exif
+          extensions: mbstring, intl, pdo_sqlite, gd, exif, opcache
+          ini-values: opcache.enable_cli=1
           coverage: none
       - uses: actions/setup-node@v4
         with:
@@ -101,7 +109,15 @@ jobs:
           cp .env.example .env
           php artisan key:generate
           touch database/database.sqlite
-          php artisan migrate --seed --force
-          npm run build && npm run build:ssr
+          php artisan migrate --force
+          npm run build:ssr
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun
+      - name: Guardar os relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: storage/lighthouse
+          if-no-files-found: ignore
+          retention-days: 14
