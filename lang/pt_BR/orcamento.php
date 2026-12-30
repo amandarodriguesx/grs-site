@@ -2,8 +2,75 @@
 
 declare(strict_types=1);
 
-// Textos de docs/08-conteudo.md. O resto da página entra na etapa 8.
+// Textos de docs/08-conteudo.md.
 return [
+    'meta' => [
+        'titulo' => 'Solicitar orçamento · GRS Indústria Metalúrgica',
+        'descricao' => 'Conte sobre a sua obra em três passos rápidos e receba uma proposta sob medida, no Paraná e em São Paulo.',
+    ],
+    'rotulo' => 'Orçamento online',
+    'titulo' => 'Conte sobre a sua obra',
+    'texto' => 'Três passos rápidos. Com essas informações, montamos uma proposta sob medida.',
+    'prazo_resposta' => 'Resposta em até [prazo], pelo WhatsApp ou e-mail.',
+    'regiao' => 'Atendemos todo o Paraná e São Paulo.',
+    'prefere_conversar' => 'Prefere conversar?',
+    'fale_no_whatsapp' => 'Fale no WhatsApp',
+    'voltar_ao_site' => 'Voltar ao site',
+    'passo' => 'Passo :n de 3 · :nome',
+    'passos' => [
+        'servico' => ['nome' => 'Serviço', 'titulo' => 'Qual serviço você precisa?'],
+        'detalhes' => ['nome' => 'Detalhes', 'titulo' => 'Detalhes da obra'],
+        'contato' => ['nome' => 'Contato', 'titulo' => 'Como falamos com você?'],
+    ],
+    // O título e a descrição do botão de cada serviço no passo 1.
+    'servicos' => [
+        'quadras' => ['titulo' => 'Quadra de futebol sintético', 'descricao' => 'Do piso à cobertura, com alambrado'],
+        'skate' => ['titulo' => 'Pista de skate', 'descricao' => 'Estrutura com chapa Skatelite ou resinada'],
+        'parkour' => ['titulo' => 'Academia de parkour', 'descricao' => 'Estruturas para treino e movimento'],
+        'estruturas' => ['titulo' => 'Estrutura metálica', 'descricao' => 'Galpão, cobertura, mezanino, escada'],
+        'laser' => ['titulo' => 'Corte a laser e dobra', 'descricao' => 'Peças em chapa sob medida'],
+    ],
+    'campos' => [
+        'opcional' => '(opcional)',
+        'se_souber' => '(se souber)',
+        'selecione' => 'Selecione',
+        'cidade' => 'Cidade e estado',
+        'cidade_exemplo' => 'Curitiba, PR',
+        'prazo' => 'Prazo desejado',
+        'medidas' => 'Medidas aproximadas',
+        'medidas_exemplo' => 'Quadra de 20 x 40 m',
+        'descricao' => 'Conte o que você precisa',
+        'descricao_exemplo' => 'Quadra de futebol sintético com cobertura metálica para o condomínio.',
+        'fotos' => 'Enviar fotos do local',
+        'fotos_ajuda' => 'Opcional. Até 5 imagens, JPG ou PNG.',
+        'remover_foto' => 'Remover :nome',
+        'nome' => 'Nome',
+        'whatsapp' => 'WhatsApp',
+        'email' => 'E-mail',
+        'consentimento' => 'Autorizo a GRS a usar estes dados para responder ao meu pedido, conforme a',
+    ],
+    'prazos' => [
+        'o-quanto-antes' => 'O quanto antes',
+        '1-a-3-meses' => 'Em 1 a 3 meses',
+        'mais-de-3-meses' => 'Mais de 3 meses',
+        'sem-data' => 'Ainda sem data',
+    ],
+    'mais_detalhes' => 'Quero detalhar mais (opcional)',
+    'mais_detalhes_ajuda' => 'Responda só o que já souber. Ajuda a GRS a preparar a proposta.',
+    'voltar' => 'Voltar',
+    'continuar' => 'Continuar',
+    'enviar' => 'Enviar pedido',
+    'enviando' => 'Enviando…',
+    'confirmacao' => [
+        'titulo' => 'Pedido recebido',
+        'texto' => 'Obrigado, :nome. Vamos analisar o pedido de :servico e responder em até [prazo] pelo WhatsApp.',
+        'whatsapp' => 'Continuar no WhatsApp',
+        // Mensagem que já chega escrita no WhatsApp. As linhas de baixo só entram se a pessoa preencheu.
+        'mensagem' => 'Olá! Sou :nome e enviei um pedido de orçamento pelo site.',
+        'mensagem_servico' => 'Serviço: :valor',
+        'mensagem_cidade' => 'Cidade: :valor',
+        'mensagem_medidas' => 'Medidas: :valor',
+    ],
     'erros' => [
         'servico' => 'Escolha um serviço para continuar.',
         'cidade' => 'Escreva a cidade em até 100 letras.',

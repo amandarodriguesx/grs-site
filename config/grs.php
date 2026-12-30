@@ -7,7 +7,7 @@ return [
      * Grupos de lang/ que vão para o React. Cada um existe em pt_BR e em en, com as mesmas chaves.
      * Depois de mudar um texto ou esta lista: sail npm run textos.
      */
-    'grupos_de_texto' => ['layout', 'home'],
+    'grupos_de_texto' => ['layout', 'home', 'orcamento', 'especificacoes'],
 
     /*
      * Contatos que aparecem no site. Vazios até o cliente confirmar; a página mostra um marcador no lugar.
@@ -34,6 +34,7 @@ return [
      * envio é recusado.
      */
     'captcha' => [
+        'chave_do_site' => env('TURNSTILE_SITE_KEY') ?: null,
         'chave_secreta' => env('TURNSTILE_SECRET_KEY') ?: null,
     ],
 ];

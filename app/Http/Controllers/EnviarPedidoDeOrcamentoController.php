@@ -15,7 +15,7 @@ final class EnviarPedidoDeOrcamentoController extends Controller
     {
         $enviado = $enviarPedido->executar($request->paraDados());
 
-        // Pela sessão, nunca pelo endereço: ninguém abre o pedido de outra pessoa. A tela vem na etapa 8.
+        // Pela sessão, nunca pelo endereço: ninguém abre o pedido de outra pessoa.
         return to_route(Idioma::from(app()->getLocale())->sigla().'.orcamento')->with('pedido_enviado', [
             'nome' => $enviado->primeiroNome,
             'servico' => $enviado->servico,
