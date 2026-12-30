@@ -51,6 +51,9 @@ Título e descrição da página, nomes e `alt` das fotos são propostas, a revi
 | sobre.frase | Transformando / espaços em / experiências | Turning / spaces into / experiences |
 | obras.titulo | Obras / entregues | Delivered / projects |
 | obras.filtro_todas | Todas | All |
+| obras.categorias (filtro / ficha) | Quadras / Quadra · Skate · Parkour · Estruturas / Estrutura · Laser | Courts / Court · Skate · Parkour · Structures / Structure · Laser |
+| obras.filtrar (leitor de tela) | Filtrar por serviço | Filter by service |
+| obras.sem_nome, sem_cidade, sem_ano | [Nome da obra] · [Cidade] · [Ano] | [Project name] · [City] · [Year] |
 | obras.ver_galeria | Ver galeria completa | View full gallery |
 | processo.titulo | Como / trabalhamos | How / we work |
 | processo.1 | Contato — Você conta o que precisa pelo formulário ou pelo WhatsApp, com fotos e medidas se tiver. | Contact — Tell us what you need through the form or WhatsApp, with photos and measurements if you have them. |

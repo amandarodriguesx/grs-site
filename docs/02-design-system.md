@@ -119,14 +119,14 @@ Exemplos de texto:
 - **Fundo do hero em carrossel** (aprovado em dezembro de 2026; mockup "Hero E · Carrossel"):
   - Só a foto muda. Título, texto e botões ficam fixos; nunca um slide com mensagem ou botão próprio.
   - De 2 a 4 fotos no mesmo estilo (noite, luz quente, aço aparente). A primeira é a mais forte, hoje a do skate. Ordem: pistas de skate, quadras, estruturas metálicas, condomínios. Com uma foto só, o hero fica fixo e sem indicadores; uma foto fora do padrão sai do carrossel.
-  - Troca a cada 4 segundos, com fade de cerca de 1 segundo. Sem deslizar, sem zoom.
+  - Troca a cada 4 segundos, com fade de cerca de 1 segundo: a foto nova surge por cima da anterior, que continua inteira embaixo, para a tela não escurecer no meio. Sem deslizar, sem zoom.
   - Indicadores: só tracinhos de 48 × 3px no canto inferior esquerdo, sem nome nem número visíveis. O atual em `accent` com `glow-line`, os outros em `line-strong`. Cada um é um `<button>` com área de 44px e `aria-label` ("Mostrar foto 2: Quadras"); clicar mostra a foto e para a troca automática. É o jeito de pausar no celular, onde não há mouse (WCAG 2.2.2).
-  - Pausa com o mouse sobre o hero, com o foco do teclado dentro dele e com a aba em segundo plano (`document.visibilityState`).
+  - Pausa com o mouse sobre os indicadores (não sobre o hero todo, que ocupa quase a tela inteira e deixaria a foto parada), com o foco do teclado dentro dele e com a aba em segundo plano (`document.visibilityState`).
   - Com `prefers-reduced-motion: reduce`, fica só a primeira foto, fixa.
   - A primeira foto carrega com `fetchpriority="high"`; as outras só depois do evento `load`. O carrossel nunca atrasa o título nem o botão de orçamento.
   - Um componente só (`HeroCarousel` em `components/ui` ou `sections/Hero`) que recebe a lista de fotos: com 1 foto vira imagem fixa.
 - **WhatsApp flutuante:** círculo de 56px em `accent` com ícone em `on-accent`, sempre no canto inferior direito, a `clamp(16px, 2.5vw, 40px)` da borda e acima da área segura do celular. Sombra escura mais um anel de 4px de `accent` a 18%. Tem `aria-label="Falar no WhatsApp"`. Não cobre texto nem botões: em telas estreitas, a seção final ganha espaço embaixo.
-- **Obras entregues:** filtros em botões pequenos (o ativo em `accent` cheio), cards 4:3 com ficha `// Categoria · Cidade · Ano` e nome abaixo da foto.
+- **Obras entregues:** filtros em botões pequenos (o ativo em `accent` cheio), só das categorias que têm obra, para nenhum filtro dar em tela vazia; cards 4:3 com ficha `// Categoria · Cidade · Ano` e nome abaixo da foto.
 - **Como trabalhamos:** 4 passos com número grande em Saira itálico `accent`, linha de 2px no topo de cada passo (a do primeiro em `accent`).
 - **Convite final:** faixa em `surface` entre duas linhas de luz, título em 2 linhas e os botões "Solicitar orçamento" e "Falar no WhatsApp".
 
@@ -141,7 +141,7 @@ As classes do Tailwind são geradas de `design/tokens/tokens.json` por `npm run 
 | `ink`, `ink-muted`, `steel` | `text-ink`, `text-ink-muted`, `text-steel` |
 | `accent`, `accent-strong`, `on-accent` | `bg-accent`, `hover:bg-accent-strong`, `text-on-accent`, `border-accent` |
 | `line`, `line-strong`, `danger` | `border-line`, `border-line-strong`, `text-danger` |
-| Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `title`, `body`, `body-sm`, `label` |
+| Estilos de texto | `display-2xl` (só o título do orçamento), `display-xl`, `display-lg`, `heading`, `card-title`, `card-title-lg`, `step-number` (só os passos de Como trabalhamos), `title`, `body`, `body-sm`, `label` |
 | Famílias | `font-display`, `font-sans`, `font-mono` |
 | Cantos | `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-pill` |
 | Sombras | `shadow-glow-accent`, `shadow-glow-line`, `shadow-glow-soft` (orçamento no topo e faixa do convite final), `shadow-fab` (só o WhatsApp flutuante) |
