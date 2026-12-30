@@ -1,3 +1,4 @@
+import { router } from '@inertiajs/react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { SiteLayout } from '@/layouts/SiteLayout';
@@ -8,6 +9,9 @@ vi.mock('@inertiajs/react', async (importar) => ({
     ...(await importar<typeof import('@inertiajs/react')>()),
     usePage: () => pagina.atual,
 }));
+
+const registrarEvento = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/analytics', () => ({ registrarEvento }));
 
 const layout = {
     nav: {
@@ -151,4 +155,22 @@ test('com os contatos, o rodapé e os botões levam a eles', () => {
     for (const link of screen.getAllByRole('link', { name: 'Falar no WhatsApp' })) {
         expect(destino(link)).toBe('https://wa.me/5541999998888');
     }
+});
+
+test('cada caminho para o orçamento e para o WhatsApp é contado, com o lugar do clique', () => {
+    vi.spyOn(router, 'visit').mockImplementation(() => {});
+    abrirPagina('/privacidade', { contato: { whatsapp: '5541900000000', email: null } });
+
+    for (const link of document.querySelectorAll('a[href="/orcamento"], a[href^="https://wa.me"]')) {
+        fireEvent.click(link);
+    }
+
+    expect(registrarEvento.mock.calls).toEqual([
+        ['orcamento_clicado', { origem: 'topo' }],
+        ['orcamento_clicado', { origem: 'menu' }],
+        ['orcamento_clicado', { origem: 'convite' }],
+        ['whatsapp_clicado', { origem: 'convite' }],
+        ['whatsapp_clicado', { origem: 'rodape' }],
+        ['whatsapp_clicado', { origem: 'flutuante' }],
+    ]);
 });

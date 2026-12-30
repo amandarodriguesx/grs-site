@@ -4,6 +4,7 @@ import { WhatsAppFab } from '@/components/ui/WhatsAppFab';
 import { useT } from '@/i18n/useT';
 import { Rodape } from '@/layouts/Rodape';
 import { Topo } from '@/layouts/Topo';
+import { registrarEvento } from '@/lib/analytics';
 import { linkDoWhatsApp } from '@/lib/whatsapp';
 import { ConviteFinal } from '@/sections/ConviteFinal';
 
@@ -32,7 +33,11 @@ export function SiteLayout({ children, topoSobreFoto = false }: Props) {
             </main>
             <ConviteFinal />
             <Rodape />
-            <WhatsAppFab href={linkDoWhatsApp(contato.whatsapp)} label={t('layout.cta.whatsapp')} />
+            <WhatsAppFab
+                href={linkDoWhatsApp(contato.whatsapp)}
+                label={t('layout.cta.whatsapp')}
+                onClick={() => registrarEvento('whatsapp_clicado', { origem: 'flutuante' })}
+            />
         </>
     );
 }

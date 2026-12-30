@@ -6,6 +6,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Icon } from '@/components/ui/Icon';
 import { WhatsApp } from '@/components/ui/icones';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { linkDoWhatsApp } from '@/lib/whatsapp';
 
 function Item({ icon, children }: { icon: LucideIcon; children: ReactNode }) {
@@ -39,6 +40,7 @@ export function ApresentacaoDoOrcamento() {
                             href={linkDoWhatsApp(contato.whatsapp)}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => registrarEvento('whatsapp_clicado', { origem: 'orcamento' })}
                             className="inline-flex min-h-11 items-center text-accent underline hover:text-accent-strong"
                         >
                             {t('orcamento.fale_no_whatsapp')}

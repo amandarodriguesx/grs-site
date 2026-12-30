@@ -112,3 +112,7 @@ O inglês dos serviços, o título e a descrição da página, "Quero detalhar m
 ## Perguntas por serviço (`especificacoes.php`)
 
 Pedidas em 29/12/2026, depois do mockup. Todas opcionais, no passo 2, recolhidas em "Quero detalhar mais (opcional)" / "Add more details (optional)". Os textos nas duas línguas são propostas e ficam em `lang/{pt_BR,en}/especificacoes.php`; quais perguntas cada serviço tem fica em `App\Domain\Orcamento\PerguntasDoServico`.
+
+## Privacidade (`privacidade.php`)
+
+Texto provisório nas duas línguas, só em `lang/{pt_BR,en}/privacidade.php`, a revisar pelo cliente antes do lançamento. Descreve o que o site faz hoje: mudou o que ele coleta, guarda ou envia a outro serviço, o texto muda junto.

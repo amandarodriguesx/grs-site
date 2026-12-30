@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { useT } from '@/i18n/useT';
 import { SeletorDeIdioma } from '@/layouts/SeletorDeIdioma';
+import { registrarEvento } from '@/lib/analytics';
 import { formatarWhatsApp, linkDoWhatsApp } from '@/lib/whatsapp';
 import { useRotas } from '@/sections/useRotas';
 
@@ -34,7 +35,13 @@ export function Rodape() {
                 <ul className="body-sm flex flex-wrap items-center gap-x-7 gap-y-2">
                     <Contato icon={Phone}>
                         {contato.whatsapp ? (
-                            <a href={linkDoWhatsApp(contato.whatsapp)} target="_blank" rel="noopener noreferrer" className={LINK}>
+                            <a
+                                href={linkDoWhatsApp(contato.whatsapp)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={LINK}
+                                onClick={() => registrarEvento('whatsapp_clicado', { origem: 'rodape' })}
+                            >
                                 {formatarWhatsApp(contato.whatsapp)}
                             </a>
                         ) : (

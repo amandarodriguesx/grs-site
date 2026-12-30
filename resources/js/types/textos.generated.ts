@@ -376,4 +376,61 @@ export type Textos = {
             };
         };
     };
+    privacidade: {
+        meta: {
+            titulo: string;
+            descricao: string;
+        };
+        titulo: string;
+        introducao: string;
+        aviso: string;
+        responsavel: {
+            titulo: string;
+            texto: string;
+        };
+        coleta: {
+            titulo: string;
+            texto: string;
+            itens: {
+                contato: string;
+                obra: string;
+                fotos: string;
+                tecnicos: string;
+            };
+        };
+        uso: {
+            titulo: string;
+            texto: string;
+        };
+        terceiros: {
+            titulo: string;
+            texto: string;
+            itens: {
+                hospedagem: string;
+                cloudflare: string;
+                google: string;
+                whatsapp: string;
+            };
+        };
+        prazo: {
+            titulo: string;
+            texto: string;
+        };
+        cookies: {
+            titulo: string;
+            texto: string;
+        };
+        direitos: {
+            titulo: string;
+            texto: string;
+            itens: {
+                ver: string;
+                corrigir: string;
+                apagar: string;
+                retirar: string;
+            };
+            como_pedir: string;
+            anpd: string;
+        };
+    };
 };

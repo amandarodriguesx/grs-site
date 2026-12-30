@@ -3,6 +3,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { WhatsApp } from '@/components/ui/icones';
 import { useT } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { linkDoWhatsApp } from '@/lib/whatsapp';
 import { useRotas } from '@/sections/useRotas';
 
@@ -20,10 +21,19 @@ export function ConviteFinal() {
                     <span className="block text-accent">{t('layout.cta_final.titulo_linha_2')}</span>
                 </h2>
                 <div className="flex flex-wrap gap-4">
-                    <ButtonLink href={rotas.orcamento} arrow>
+                    <ButtonLink
+                        href={rotas.orcamento}
+                        arrow
+                        onClick={() => registrarEvento('orcamento_clicado', { origem: 'convite' })}
+                    >
                         {t('layout.cta.orcamento')}
                     </ButtonLink>
-                    <ButtonLink href={linkDoWhatsApp(contato.whatsapp)} variant="outline" external>
+                    <ButtonLink
+                        href={linkDoWhatsApp(contato.whatsapp)}
+                        variant="outline"
+                        external
+                        onClick={() => registrarEvento('whatsapp_clicado', { origem: 'convite' })}
+                    >
                         <span className="text-accent">
                             <Icon icon={WhatsApp} size="sm" />
                         </span>

@@ -6,6 +6,7 @@ import { useT } from '@/i18n/useT';
 import { LinkDoSite } from '@/layouts/LinkDoSite';
 import { SeletorDeIdioma } from '@/layouts/SeletorDeIdioma';
 import { useItensDoMenu } from '@/layouts/useItensDoMenu';
+import { registrarEvento } from '@/lib/analytics';
 import { useRotas } from '@/sections/useRotas';
 
 const BOTAO = 'flex size-11 cursor-pointer items-center justify-center rounded-md border-2 border-accent text-ink';
@@ -75,7 +76,14 @@ export function MenuDoCelular() {
                 </nav>
 
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <ButtonLink href={orcamento} arrow onClick={fechar}>
+                    <ButtonLink
+                        href={orcamento}
+                        arrow
+                        onClick={() => {
+                            registrarEvento('orcamento_clicado', { origem: 'menu' });
+                            fechar();
+                        }}
+                    >
                         {t('layout.cta.orcamento')}
                     </ButtonLink>
                     <SeletorDeIdioma />

@@ -5,6 +5,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { WhatsApp } from '@/components/ui/icones';
 import { useT, useTextoDoCodigo } from '@/i18n/useT';
+import { registrarEvento } from '@/lib/analytics';
 import { linkDoWhatsApp } from '@/lib/whatsapp';
 import { useRotas } from '@/sections/useRotas';
 import type { PedidoEnviado } from '@/types/orcamento';
@@ -46,7 +47,11 @@ export function PedidoRecebido({ enviado, cidade, medidas }: Props) {
                 {t('orcamento.confirmacao.texto', { nome: enviado.nome, servico: servico.toLowerCase() })}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-                <ButtonLink href={linkDoWhatsApp(contato.whatsapp, mensagem)} external>
+                <ButtonLink
+                    href={linkDoWhatsApp(contato.whatsapp, mensagem)}
+                    external
+                    onClick={() => registrarEvento('whatsapp_clicado', { origem: 'confirmacao' })}
+                >
                     <Icon icon={WhatsApp} size="sm" />
                     {t('orcamento.confirmacao.whatsapp')}
                 </ButtonLink>
